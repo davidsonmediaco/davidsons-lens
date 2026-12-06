@@ -80,6 +80,16 @@ const services: { href: string; label: string; text: string }[] = [
   },
 ]
 
+// Thin full-width line between the text sections below Selected Work, so the intro, the
+// services text and the contact invitation read as separate parts (owner, 2026-12-06).
+function SectionRule() {
+  return (
+    <div aria-hidden="true" className="max-w-[1400px] mx-auto px-4 md:px-8 pt-20 md:pt-32">
+      <div className="h-px bg-white/10" />
+    </div>
+  )
+}
+
 export default function HomePage() {
   return (
     <>
@@ -126,8 +136,9 @@ export default function HomePage() {
       </section>
 
       {/* What the business does and where (descriptive text for search), same grid as the intro. */}
+      <SectionRule />
       <section aria-labelledby="services-heading" className="bg-[#0D0D0D]">
-        <div className="max-w-[1400px] mx-auto px-4 md:px-8 pt-20 md:pt-32 grid gap-5 md:grid-cols-12 md:gap-8">
+        <div className="max-w-[1400px] mx-auto px-4 md:px-8 pt-12 md:pt-16 grid gap-5 md:grid-cols-12 md:gap-8">
           <h2
             id="services-heading"
             className="md:col-span-5 text-2xl md:text-3xl leading-snug text-white"
@@ -156,8 +167,9 @@ export default function HomePage() {
       </section>
 
       {/* The homepage's one contact invitation (the hero keeps only the nav's Contact link). */}
+      <SectionRule />
       <section aria-labelledby="contact-invite-heading" className="bg-[#0D0D0D]">
-        <div className="max-w-2xl mx-auto px-6 pt-20 md:pt-32 pb-20 md:pb-28 text-center">
+        <div className="max-w-2xl mx-auto px-6 pt-12 md:pt-16 pb-20 md:pb-28 text-center">
           <h2
             id="contact-invite-heading"
             className="text-2xl md:text-4xl leading-snug text-white"
