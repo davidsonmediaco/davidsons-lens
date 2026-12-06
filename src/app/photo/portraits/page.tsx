@@ -27,6 +27,7 @@ const images: { src: string; alt: string }[] = [
   { src: '/assets/portraits/woman-stethoscope-autumn-portrait-nj.jpg', alt: 'Smiling woman wearing a stethoscope outdoors beneath autumn willow trees — portrait photography in New Jersey — Davidsons Lens' },
   { src: '/assets/portraits/seated-portrait-session-nj.jpg', alt: 'Seated outdoor portrait session in New Jersey — Davidsons Lens' },
   { src: '/assets/portraits/man-hugging-young-boy-autumn-park-family-portrait-nj.jpg', alt: 'Smiling man hugging a young boy from behind in a sunlit autumn park — family portrait photography in New Jersey — Davidsons Lens' },
+  { src: '/assets/portraits/man-lifting-smiling-boy-autumn-park-family-portrait-nj.jpg', alt: 'Smiling man lifting a laughing young boy in a sunlit autumn park — family portrait photography, New Jersey — Davidsons Lens' },
   { src: '/assets/portraits/man-red-plaid-shirt-crouching-portrait-nj.jpg', alt: 'Man in a red plaid shirt crouching on a sidewalk beneath bare trees — portrait photography in New Jersey — Davidsons Lens' },
   { src: '/assets/portraits/woman-white-pullover-jacket-outdoor-portrait-nj.jpg', alt: 'Woman with long dark hair in a white pullover jacket, photographed outside a building — portrait photography in New Jersey — Davidsons Lens' },
   { src: '/assets/portraits/man-navy-hoodie-concrete-steps-portrait-nj.jpg', alt: 'Man in a navy hoodie and tan joggers seated on concrete steps — portrait photography in New Jersey — Davidsons Lens' },
