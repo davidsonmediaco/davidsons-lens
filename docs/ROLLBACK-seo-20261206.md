@@ -23,13 +23,17 @@
 ```bash
 ssh -i <key> ubuntu@<server-ip>
 cd ~/davidsons-lens
-git checkout 9c6a86e -- .          # or: git reset --hard 9c6a86e (only if nothing else changed)
-tar -xzf /home/ubuntu/backups/seo-20261206/next-build.tgz   # restores the old .next in place
-pm2 restart davidsons-lens
+git reset --hard 9c6a86e           # source back to the known-good commit
+mv .next .next-seo-failed && tar -xzf /home/ubuntu/backups/seo-20261206/next-build.tgz && pm2 restart davidsons-lens
 ```
 
+The `mv` + extract + restart takes a few seconds; requests in that window may fail. `.next/cache`
+(optimized images) is not in the tarball; copy it back with `cp -a .next-seo-failed/cache .next/`
+before the restart, or warm the image variants afterwards.
+
 Then check `curl -s https://davidsonslens.com/ | grep -c services-heading` returns 0.
-Do not `rm -rf .next` first (site would be down during the restore).
+Do not `rm -rf .next` and rebuild as a rollback (site would be down for the whole build).
+Delete `.next-seo-failed` once the rollback is confirmed.
 
 ## Rollback, clean (via git)
 
