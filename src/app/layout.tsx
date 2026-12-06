@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Playfair_Display, Outfit } from 'next/font/google'
+import { Playfair_Display, Outfit, Anton } from 'next/font/google'
 import './globals.css'
 import Navigation from '@/components/Navigation'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
@@ -12,6 +12,15 @@ const playfair = Playfair_Display({
 
 const outfit = Outfit({
   variable: '--font-outfit',
+  subsets: ['latin'],
+  display: 'swap',
+})
+
+// Anton: the big page titles on interior pages only (PageTitle), owner's choice 2026-12-06.
+// Self-hosted by next/font like the others, so no CSP change is needed.
+const anton = Anton({
+  variable: '--font-anton',
+  weight: '400',
   subsets: ['latin'],
   display: 'swap',
 })
@@ -68,7 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const gaId = process.env.NEXT_PUBLIC_GA_ID
 
   return (
-    <html lang="en" className={`${playfair.variable} ${outfit.variable}`}>
+    <html lang="en" className={`${playfair.variable} ${outfit.variable} ${anton.variable}`}>
       <body className="min-h-screen bg-[#0D0D0D] text-[#F5F5F5]">
         {/* Production only, so local dev/preview traffic never reaches the real GA property */}
         {gaId && process.env.NODE_ENV === 'production' && <GoogleAnalytics gaId={gaId} />}

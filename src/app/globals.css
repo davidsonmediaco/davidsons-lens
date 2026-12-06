@@ -16,6 +16,12 @@
   --font-body:    var(--font-outfit), system-ui, sans-serif;
 }
 
+/* Interior page titles (PageTitle). A plain variable, not in @theme: it is only used from an inline
+   style, and Tailwind drops @theme variables that no CSS references. */
+:root {
+  --font-page-title: var(--font-anton), Impact, 'Arial Narrow', sans-serif;
+}
+
 * {
   box-sizing: border-box;
 }

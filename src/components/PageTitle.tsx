@@ -11,7 +11,10 @@ interface PageTitleProps {
 export default function PageTitle({ title, subtitle, className = '' }: PageTitleProps) {
   return (
     <h1 className={`text-white ${className}`} style={{ fontFamily: 'var(--font-display)' }}>
-      <span className="block">{title}</span>{' '}
+      {/* Big title in Anton (owner's choice 2026-12-06); the descriptive line stays in the body face. */}
+      <span className="block" style={{ fontFamily: 'var(--font-page-title)' }}>
+        {title}
+      </span>{' '}
       <span
         className="block mt-3 md:mt-4 text-base md:text-xl leading-snug tracking-normal text-balance text-[#F5F5F5]"
         style={{ fontFamily: 'var(--font-body)' }}

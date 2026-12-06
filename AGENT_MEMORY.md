@@ -448,3 +448,10 @@ Owner said "fix all the code-only items and show me". Done on a branch, built an
 
 - Owner said "deploy". Fast-forwarded `seo-meta-review` into main, pushed, pulled + built in place on the server, PM2 online, warmed 360/360 image variants (0 failures; 6 fewer than before because the espresso photo is gone).
 - Live check: rendered titles, H1s, descriptions, og/twitter tags and canonicals on all 10 pages identical to the local build; no duplicates; brand once per title. Business cover = baseball cookie photo (also og:image), 0 references to the removed espresso photo, its old URL returns 404.
+
+## 2026-12-06 — Anton for interior page titles (branch `anton-headings`, NOT deployed)
+
+- Owner: "change the font of the headings on each subpage to ANTON". Applied to the big title line of every interior H1 (`PageTitle`: Photo, the four galleries, Video, Creative Services, About, Contact). The smaller descriptive line in the H1, section headings (H2/H3) and the homepage are unchanged (Playfair/Outfit); offered to extend.
+- Anton loaded with next/font (self-hosted, weight 400, no CSP change) as `--font-anton`; `--font-page-title` (Anton, Impact, Arial Narrow) lives in a plain `:root` block in `globals.css`.
+- Pitfall: a variable added inside `@theme inline` that is only used from a JSX inline style is dropped by Tailwind v4 (resolved to nothing, so the title silently stayed Playfair). Define such variables in `:root`.
+- Checked all 9 interior pages at 320 and 1440: computed font Anton, no overflow.
