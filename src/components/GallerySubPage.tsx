@@ -7,6 +7,7 @@ import ScrollReveal from '@/components/ScrollReveal'
 import PageTransition from '@/components/PageTransition'
 import PageTitle from '@/components/PageTitle'
 import { categories } from '@/lib/categories'
+import { textLink } from '@/lib/text-link'
 
 const SITE = 'https://davidsonslens.com'
 
@@ -24,9 +25,6 @@ interface GallerySubPageProps {
   aboutBlurb: string
   images: { src: string; alt: string }[]
 }
-
-const textLink =
-  'underline decoration-[#C9A84C]/50 underline-offset-[6px] hover:text-[#C9A84C] hover:decoration-[#C9A84C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C9A84C] transition-colors duration-300'
 
 export default function GallerySubPage({
   path,

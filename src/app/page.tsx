@@ -3,8 +3,10 @@ import { businessJsonLd, jsonLdHtml, pageMetadata } from '@/lib/seo'
 import HomeHeader from '@/components/HomeHeader'
 import HeroGallery from '@/components/HeroGallery'
 import SelectedWork from '@/components/SelectedWork'
+import Link from 'next/link'
 import CTAButton from '@/components/CTAButton'
 import Footer from '@/components/Footer'
+import { textLink } from '@/lib/text-link'
 
 export const metadata: Metadata = pageMetadata({
   path: '/',
@@ -42,11 +44,49 @@ const heroImages: { src: string; alt: string; position?: string }[] = [
   },
 ]
 
+// "What I photograph" section: plain descriptive text so search engines (and visitors) can
+// tell what the business does and where, plus a crawlable link to every service page.
+// Food and drink only for Business (no salons, retail or offices). No prices here.
+const services: { href: string; label: string; text: string }[] = [
+  {
+    href: '/photo/portraits',
+    label: 'Portrait photography',
+    text: 'Headshots, personal portraits and family sessions.',
+  },
+  {
+    href: '/photo/dogs',
+    label: 'Dog photography',
+    text: 'Personality-led portraits of your dog.',
+  },
+  {
+    href: '/photo/music',
+    label: 'Music photography',
+    text: 'Live shows, studio sessions and press photos for bands and artists.',
+  },
+  {
+    href: '/photo/business',
+    label: 'Food and drink business photography',
+    text: 'Food, drinks, products and spaces for cafes, bakeries and other food and drink businesses.',
+  },
+  {
+    href: '/video',
+    label: 'Video production',
+    text: 'Music videos, short-form social video, branding and UGC content.',
+  },
+  {
+    href: '/creative-services',
+    label: 'Social media management',
+    text: 'Consistent posting, content creation and strategy, or a one-hour consulting session.',
+  },
+]
+
 export default function HomePage() {
   return (
     <>
       {/* Business details for Google; see businessJsonLd in src/lib/seo.ts. */}
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(businessJsonLd)} />
+      {/* Interior pages get <main> from PageTransition; the homepage sets its own (footer stays outside). */}
+      <main>
       {/* Opening: one "header section" — the photograph fills the whole block, with the
           compact header (which includes the positioning line) on top of it (a black fade over the top half of the photo,
           strong enough that the gold header text stays readable on bright photos; 15% was tried and was not). The block is about 76-80% of the visible screen
@@ -85,6 +125,36 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* What the business does and where (descriptive text for search), same grid as the intro. */}
+      <section aria-labelledby="services-heading" className="bg-[#0D0D0D]">
+        <div className="max-w-[1400px] mx-auto px-4 md:px-8 pt-20 md:pt-32 grid gap-5 md:grid-cols-12 md:gap-8">
+          <h2
+            id="services-heading"
+            className="md:col-span-5 text-2xl md:text-3xl leading-snug text-white"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            Photography and video in northern New Jersey
+          </h2>
+          <div className="md:col-span-7 max-w-xl" style={{ fontFamily: 'var(--font-body)' }}>
+            <p className="text-base md:text-lg leading-relaxed text-[#F5F5F5]">
+              Davidsons Lens is a photography and video business based in Bernardsville, NJ. I work
+              with individuals, families, dog owners, musicians and food and drink businesses across
+              Somerset County, Morris County and the rest of northern New Jersey.
+            </p>
+            <ul className="mt-8 space-y-5">
+              {services.map(({ href, label, text }) => (
+                <li key={href} className="text-base md:text-lg leading-relaxed text-[#F5F5F5]">
+                  <Link href={href} className={`text-[#F5F5F5] ${textLink}`}>
+                    {label}
+                  </Link>
+                  <span className="block">{text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
       {/* The homepage's one contact invitation (the hero keeps only the nav's Contact link). */}
       <section aria-labelledby="contact-invite-heading" className="bg-[#0D0D0D]">
         <div className="max-w-2xl mx-auto px-6 pt-20 md:pt-32 pb-20 md:pb-28 text-center">
@@ -111,6 +181,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </main>
 
       <Footer />
     </>
