@@ -24,8 +24,7 @@ There is no test suite; `npm run build` (compile + TypeScript) is the verificati
 - **framer-motion** is used only for the interior mobile menu (`Navigation`). Page and scroll
   fades are plain CSS: `PageTransition` (`.page-enter`) and `ScrollReveal` / gallery photos
   (`useReveal` + `[data-reveal]` in `globals.css`)
-- **next/font** Google fonts: Playfair Display → `--font-display`, Outfit → `--font-body`,
-  Anton → `--font-anton` / `--font-page-title` (interior page titles only)
+- **next/font** Google fonts: Anton → `--font-anton` (used by `--font-display` and `--font-page-title`), Outfit → `--font-body`
 - **Resend** powers the contact API (`src/app/api/contact/route.ts`)
 - **marked + gray-matter** are installed for the (currently removed) blog — unused for now
 
@@ -44,11 +43,13 @@ There is no test suite; `npm run build` (compile + TypeScript) is the verificati
 **Text-color rule (a past user-reported bug — do not regress):** any sentence a visitor reads
 is `#F5F5F5`. `#A0A0A0` is strictly for secondary UI. Never introduce a third gray.
 
-**Typography:** headings use `style={{ fontFamily: 'var(--font-display)' }}` (Playfair serif);
-everything else `var(--font-body)` (Outfit). Exception (owner, 2026-12-06): the big title line of
-every interior page H1 (`PageTitle`) is Anton (`var(--font-page-title)`, defined in `:root` in
-`globals.css`), and so is the "Davidsons Lens" wordmark in `HomeHeader`, `Navigation` and `Footer`;
-section headings and the rest of the homepage stay Playfair. Nav/labels/buttons are uppercase with wide
+**Typography:** headings use `style={{ fontFamily: 'var(--font-display)' }}`, which is **Anton**
+(owner, 2026-12-06; replaced Playfair Display site-wide, Playfair is no longer loaded); everything
+else `var(--font-body)` (Outfit). The wordmark and `PageTitle` big line use `var(--font-page-title)`
+(also Anton, defined in `:root` in `globals.css`). Anton has ONE weight and no italic: never add
+bold/italic classes to headings. It reads smaller than Playfair at the same size, so homepage
+section headings were bumped one step. The homepage H1 (the caption line on the hero photo) is
+deliberately body text, not Anton. The static maintenance page still uses Playfair. Nav/labels/buttons are uppercase with wide
 tracking (`tracking-[0.2em]`–`[0.3em]`). Gold hairline divider: `w-12 h-px bg-[#C9A84C]`.
 
 **Buttons:** sharp corners — **no rounded corners anywhere**, with ONE owner-requested exception

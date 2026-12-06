@@ -122,7 +122,7 @@ export default function HomePage() {
         <div className="max-w-[1400px] mx-auto px-4 md:px-8 pt-20 md:pt-32 grid gap-5 md:grid-cols-12 md:gap-8">
           <h2
             id="services-heading"
-            className="md:col-span-5 text-2xl md:text-3xl leading-snug text-white"
+            className="md:col-span-5 text-3xl md:text-4xl leading-tight text-white"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             Photo, video and social media for northern New Jersey
@@ -139,7 +139,7 @@ export default function HomePage() {
                 <div key={id}>
                   <h3
                     id={id}
-                    className="text-xl md:text-2xl leading-snug text-white"
+                    className="text-2xl md:text-3xl leading-snug tracking-[0.01em] text-white"
                     style={{ fontFamily: 'var(--font-display)' }}
                   >
                     <Link href={href} className={textLink}>
@@ -180,7 +180,7 @@ export default function HomePage() {
         <div className="max-w-[1400px] mx-auto px-4 md:px-8 pt-12 md:pt-16 grid gap-5 md:grid-cols-12 md:gap-8">
           <h2
             id="intro-heading"
-            className="md:col-span-5 text-2xl md:text-3xl leading-snug text-white"
+            className="md:col-span-5 text-3xl md:text-4xl leading-tight text-white"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             The person behind the camera
@@ -204,7 +204,7 @@ export default function HomePage() {
         <div className="max-w-2xl mx-auto px-6 pt-12 md:pt-16 pb-20 md:pb-28 text-center">
           <h2
             id="contact-invite-heading"
-            className="text-2xl md:text-4xl leading-snug text-white"
+            className="text-3xl md:text-5xl leading-tight text-white"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             Let’s talk about the details of your shoot.

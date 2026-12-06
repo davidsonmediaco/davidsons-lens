@@ -111,7 +111,7 @@ export default function SelectedWork() {
         <div className="max-w-[1400px] mx-auto px-4 md:px-8 pt-5 md:pt-7 pb-4 md:pb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <h2
             id="selected-work-heading"
-            className="text-xl md:text-2xl text-white"
+            className="text-2xl md:text-3xl text-white"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             Selected Work
