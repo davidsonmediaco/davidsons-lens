@@ -20,7 +20,9 @@ interface GallerySubPageProps {
   heading: string
   /** Smaller line under it, completing the H1, e.g. "in Bernardsville and northern New Jersey". */
   subheading: string
-  heroImage?: { src: string; alt: string }
+  /** Cover photo. `position` is the CSS object-position focal point (default center); the
+   *  cover is a wide band, so a tall photo needs the vertical value set to keep its subject. */
+  heroImage?: { src: string; alt: string; position?: string }
   description: string
   aboutBlurb: string
   images: { src: string; alt: string }[]
@@ -67,6 +69,7 @@ export default function GallerySubPage({
             fill
             priority
             className="object-cover"
+            style={heroImage.position ? { objectPosition: heroImage.position } : undefined}
             sizes="100vw"
           />
         ) : (

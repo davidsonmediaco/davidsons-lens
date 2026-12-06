@@ -2,9 +2,12 @@ import type { Metadata } from 'next'
 import { pageMetadata } from '@/lib/seo'
 import GallerySubPage from '@/components/GallerySubPage'
 
+// Cover chosen by the owner (2026-12-06). Tall photo in a wide band: `position` keeps the
+// turntable cookie and both hands in frame on desktop and phones.
 const heroImage = {
-  src: '/assets/business/san-remo-espresso-machine-detail-nj.jpg',
-  alt: 'Premium coffee brand photography of a San Remo espresso machine in New Jersey — Davidsons Lens',
+  src: '/assets/business/baker-decorating-baseball-cookies-overhead-nj.jpg',
+  alt: 'Overhead view of a baker piping red stitches on baseball-themed cookies — small business food photography NJ — Davidsons Lens',
+  position: 'center 42%',
 }
 
 export const metadata: Metadata = pageMetadata({
@@ -22,7 +25,6 @@ const images: { src: string; alt: string }[] = [
   { src: '/assets/business/san-remo-coffee-bar-wide-nj.jpg', alt: 'Coffee bar interior brand photography in New Jersey — Davidsons Lens' },
   { src: '/assets/business/barrister-coffee-house-brand-photography-basking-ridge-nj.jpg', alt: 'Barrister Coffee House brand photography in Basking Ridge, NJ — Davidsons Lens' },
   { src: '/assets/business/barrister-coffee-roasting-nj.jpg', alt: 'Coffee roasting process — small business photography NJ — Davidsons Lens' },
-  { src: '/assets/business/san-remo-espresso-machine-detail-nj.jpg', alt: 'San Remo espresso machine detail — small business brand photography NJ — Davidsons Lens' },
   { src: '/assets/business/san-remo-espresso-machine-nj.jpg', alt: 'San Remo espresso machine at a New Jersey coffee house — Davidsons Lens' },
   { src: '/assets/business/rose-decorated-heart-cookies-nj.jpg', alt: 'Heart-shaped sugar cookie with a piped coral rose and gold flecks, beside two rose cookies — small business food photography NJ — Davidsons Lens' },
   { src: '/assets/business/patriotic-star-decorated-cookies-nj.jpg', alt: 'Red, white and blue decorated cookies with a sprinkled blue star and web-patterned rounds — small business food photography NJ — Davidsons Lens' },
