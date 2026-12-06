@@ -67,12 +67,13 @@ export const selectedWork: WorkRow[] = [
       },
     ],
   },
-  // Trio: a bright portrait, a black-and-white studio moment, dogs in motion.
+  // Trio: a family portrait, a black-and-white studio moment, dogs in motion.
+  // (The denim portrait was here until 2026-12-06; the owner swapped in this photo.)
   {
     photos: [
       {
-        src: '/assets/portraits/denim-headshot-portrait-nj.jpg',
-        alt: 'Woman in a denim top with both hands in her hair against a bright wall — portrait photography, New Jersey',
+        src: '/assets/portraits/man-lifting-smiling-boy-autumn-park-family-portrait-nj.jpg',
+        alt: 'Smiling man lifting a laughing young boy in a sunlit autumn park — family portrait photography, New Jersey',
         width: 1600,
         height: 2400,
       },

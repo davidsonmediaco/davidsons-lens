@@ -462,3 +462,9 @@ Owner said "fix all the code-only items and show me". Done on a branch, built an
 ## 2026-12-06 (deploy) — 080ab61 live: Anton headings + wordmark, Playfair removed
 
 - Owner said "deploy". Fast-forwarded `anton-headings`, pushed, pulled + built in place (server build fetched Anton via next/font fine), PM2 online, warmed 360/360 image variants. Live: headings and wordmark compute to Anton, Playfair not loaded, 10 pages with unique titles/descriptions/H1s, no overflow.
+
+## 2026-12-06 — Homepage: denim portrait swapped for "dad and son" (branch `homepage-dad-son`, NOT deployed)
+
+- Owner: replace the girl in the denim jumpsuit on the homepage with Desktop `dad and son.jpg`. New photo (not a duplicate; same autumn-park session as the other family portraits), added as `public/assets/portraits/man-lifting-smiling-boy-autumn-park-family-portrait-nj.jpg` via the optimizer (4000x6000 -> 1600x2400, 724 KB, EXIF description, no GPS) with an entry in `scripts/image-descriptions.json`. Caption describes what is visible, no stated relationship (same rule as the other family photos).
+- `selected-work.ts` trio row 3, slot 1: denim portrait -> new photo (same 2:3 shape, so the row still fills the width). The denim portrait stays in the Portraits gallery; the new photo is on the homepage only.
+- Checked 1440 and 375: loads, 0 broken images, no overflow.
