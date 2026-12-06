@@ -426,3 +426,8 @@ Owner said "fix all the code-only items and show me". Done on a branch, built an
 - Built: H1 changed (same small body-text style in the hero, fits one line at 375px). Services section moved to directly after Selected Work and rewritten: H2 "Photo, video and social media for northern New Jersey", intro paragraph (Bernardsville base; Somerset, Morris and northern NJ, named once), three blocks (Photography -> /photo with specialty links Small business & brand / Portraits / Dogs / Music; Video production -> /video; Social media management -> /creative-services) and a "Book a shoot" CTAButton. Then rule, "The person behind the camera", rule, closing invitation. Homepage meta description and business JSON-LD description now lead with small business (157 chars).
 - Copy is all server-rendered (in the initial HTML), no hidden text, no testimonials or new claims beyond facts on the existing service pages. Checked at desktop and 375px: one H1, no overflow.
 - Owner approved the copy as shown ("Copy is good"), including the "Book a shoot" button label. Ready to deploy on the owner's word.
+
+## 2026-12-06 (deploy) — f6e9413 live: homepage content pass
+
+- Owner said "deploy". Fast-forwarded `homepage-content` into main, pushed, pulled + built in place on the server, PM2 online, warmed 366/366 image variants (0 failures).
+- Live check: 10 indexable pages 200 with canonical and one H1; homepage H1 "Photography & Video Production in Bernardsville, NJ", services section with all three blocks and specialty links, both inquiry buttons ("Book a shoot", "Tell me about your shoot"), new meta description, business JSON-LD present; 242 words of main text; 0 broken images, no overflow.
