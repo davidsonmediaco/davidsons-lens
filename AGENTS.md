@@ -73,7 +73,7 @@ that caused a black flash between slides.
 - `/` — one rounded-bottom hero block (about 76% of the visible height on phones / 80% on md+): the
   rotating 4-image `HeroGallery` fills it edge to edge, and the homepage-only header (`HomeHeader.tsx`) sits ON
   the photo in the normal white text colors: wordmark (a plain `<p>`), text links on desktop, the positioning
-  line ("Photography & film. Northern New Jersey.", which is the page H1, styled as body text), and on phones a "Menu" disclosure whose dropdown is
+  line ("Photography & Video Production in Bernardsville, NJ", owner-approved 2026-12-06, which is the page H1, styled as body text), and on phones a "Menu" disclosure whose dropdown is
   transparent (no panel; links sit on the photo, in normal flow below the positioning line). `Navigation`
   renders nothing on "/". A black fade covers the top half of the photo (`overlayClassName` in `page.tsx`,
   80% -> 60% -> 0) and the owner asked to keep it; do not weaken it. Gold text (header-only, then site-wide)
@@ -86,8 +86,11 @@ that caused a black flash between slides.
   belongs to the photos). The grid is a curated, mixed-category sequence of justified rows (photos keep
   their natural shape, sharp corners, no overlays/hover/captions). Every row must fill the full width:
   no offset or 3/4-width rows, no empty space beside a photo (owner: "no gaps");
-  then a text-only "The person behind the camera" intro (add a portrait only once a verified photo of James
-  exists), the single contact invitation ("Tell me about your shoot" -> /contact), footer (the only place
+  then the services section ("Photo, video and social media for northern New Jersey": intro paragraph,
+  Photography / Video production / Social media management blocks in the owner's sales order, photo
+  specialty links Small business & brand / Portraits / Dogs / Music, and a "Book a shoot" button), a thin
+  `SectionRule`, the text-only "The person behind the camera" intro (add a portrait only once a verified photo of James
+  exists), another `SectionRule`, the closing contact invitation ("Tell me about your shoot" -> /contact), footer (the only place
   social icons appear on the homepage). Positioning line, intro and invitation copy is owner-supplied; do
   not reword it without approval. The photo list and order live in `src/lib/selected-work.ts` (edit there,
   not in the component).

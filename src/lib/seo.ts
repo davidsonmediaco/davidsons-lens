@@ -71,7 +71,7 @@ export const businessJsonLd = {
       name: SITE_NAME,
       url: SITE,
       description:
-        'Photographer and videographer in Bernardsville, NJ. Portraits, dog photography, music, and small-business photo and video across northern New Jersey.',
+        'Photography and video production in Bernardsville, NJ for small businesses, brands, people and their dogs, plus social media management. Northern New Jersey.',
       image: `${SITE}/og-image.jpg`,
       logo: `${SITE}/icon.png`,
       address: {

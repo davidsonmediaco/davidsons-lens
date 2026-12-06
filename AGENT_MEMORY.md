@@ -419,3 +419,9 @@ Owner said "fix all the code-only items and show me". Done on a branch, built an
 - Owner said "deploy". Pushed, pulled + built in place on the server, PM2 online, warmed 366/366 image variants (0 failures).
 - Live check: 10 indexable pages 200 with canonical and one H1; Business title "Small Business & Brand Photographer in NJ"; "food and drink" appears 0 times on `/`, `/photo`, `/photo/business`; new card line, service line and `knowsAbout` entries present.
 - Advice given: the Business gallery is still all food and drink photos; non-food business shoots would widen ranking more than wording.
+
+## 2026-12-06 — Homepage content pass (branch `homepage-content`, NOT deployed)
+
+- Owner pasted a brief (more visible homepage content, keep the photographic style, ask which services to prioritise). Answers: wants to sell all four, in this order: small business & brand, portraits & dogs, video, social media; replace the H1 with "Photography & Video Production in Bernardsville, NJ"; add an inquiry button after the services intro (hero stays photo-only).
+- Built: H1 changed (same small body-text style in the hero, fits one line at 375px). Services section moved to directly after Selected Work and rewritten: H2 "Photo, video and social media for northern New Jersey", intro paragraph (Bernardsville base; Somerset, Morris and northern NJ, named once), three blocks (Photography -> /photo with specialty links Small business & brand / Portraits / Dogs / Music; Video production -> /video; Social media management -> /creative-services) and a "Book a shoot" CTAButton. Then rule, "The person behind the camera", rule, closing invitation. Homepage meta description and business JSON-LD description now lead with small business (157 chars).
+- Copy is all server-rendered (in the initial HTML), no hidden text, no testimonials or new claims beyond facts on the existing service pages. Checked at desktop and 375px: one H1, no overflow.

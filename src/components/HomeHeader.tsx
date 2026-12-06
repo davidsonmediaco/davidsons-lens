@@ -79,14 +79,15 @@ export default function HomeHeader() {
         </button>
       </div>
 
-      {/* Positioning line (owner-supplied copy) = the page's H1. It lives here so the phone dropdown
+      {/* Positioning line = the page's H1 (wording approved by the owner 2026-12-06; replaced
+          "Photography & film. Northern New Jersey."). It lives here so the phone dropdown
           opens below it. Inline font/color: globals.css styles every h1 in the display face and
           pure white, and this must keep looking like body text. */}
       <h1
         className="max-w-[1400px] mx-auto px-4 md:px-8 text-sm md:text-base"
         style={{ fontFamily: 'var(--font-body)', color: '#F5F5F5' }}
       >
-        Photography &amp; film. Northern New Jersey.
+        Photography &amp; Video Production in Bernardsville, NJ
       </h1>
 
       {/* Phone dropdown: no panel behind it, so the photo stays visible behind the links.

@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
   title: 'Photographer & Videographer in Bernardsville, NJ | Davidsons Lens',
   titleIsComplete: true,
   description:
-    'Photographer and videographer in Bernardsville, NJ. Portraits, dog photography, music, and small-business photo and video across northern New Jersey.',
+    'Photography and video production in Bernardsville, NJ for small businesses, brands, people and their dogs, plus social media management. Northern New Jersey.',
 })
 
 // Homepage hero rotation — the brand's strongest work, in hierarchy order.
@@ -44,39 +44,42 @@ const heroImages: { src: string; alt: string; position?: string }[] = [
   },
 ]
 
-// "What I photograph" section: plain descriptive text so search engines (and visitors) can
-// tell what the business does and where, plus a crawlable link to every service page.
-// Business is described as small business (owner's wording, 2026-12-06). No prices here.
-const services: { href: string; label: string; text: string }[] = [
+// "What I do" section: what the business does and where, in plain visible text, with links to
+// every service page. Order follows the owner's sales priorities (2026-12-06): small business &
+// brand, then portraits & dogs, then video, then social media. Music stays a specialty link.
+// Business is described broadly as small business & brand, never food-only. No prices here.
+const photoSpecialties: { href: string; label: string }[] = [
+  { href: '/photo/business', label: 'Small business & brand' },
+  { href: '/photo/portraits', label: 'Portraits' },
+  { href: '/photo/dogs', label: 'Dogs' },
+  { href: '/photo/music', label: 'Music' },
+]
+
+const offerings: {
+  id: string
+  href: string
+  title: string
+  text: string
+  links?: { href: string; label: string }[]
+}[] = [
   {
-    href: '/photo/portraits',
-    label: 'Portrait photography',
-    text: 'Headshots, personal portraits and family sessions.',
+    id: 'offer-photo',
+    href: '/photo',
+    title: 'Photography',
+    text: 'Photos of your products, your space and the people behind your business. Portraits and family sessions, personality-led dog portraits, and live and studio photos for musicians.',
+    links: photoSpecialties,
   },
   {
-    href: '/photo/dogs',
-    label: 'Dog photography',
-    text: 'Personality-led portraits of your dog.',
-  },
-  {
-    href: '/photo/music',
-    label: 'Music photography',
-    text: 'Live shows, studio sessions and press photos for bands and artists.',
-  },
-  {
-    href: '/photo/business',
-    label: 'Small business photography',
-    text: 'Your products, your space and the people behind your business.',
-  },
-  {
+    id: 'offer-video',
     href: '/video',
-    label: 'Video production',
-    text: 'Music videos, short-form social video, branding and UGC content.',
+    title: 'Video production',
+    text: 'Short-form social video, branding and UGC content for businesses, and music videos for artists.',
   },
   {
+    id: 'offer-social',
     href: '/creative-services',
-    label: 'Social media management',
-    text: 'Consistent posting, content creation and strategy, or a one-hour consulting session.',
+    title: 'Social media management',
+    text: 'Consistent posting, content creation and strategy, built around what your business needs. Or book a one-hour consulting session and run it yourself.',
   },
 ]
 
@@ -113,9 +116,68 @@ export default function HomePage() {
       </div>
       <SelectedWork />
 
+      {/* What the business does and where, with a link to each service and an inquiry button.
+          Same grid as the intro below; rendered on the server, so it is in the initial HTML. */}
+      <section aria-labelledby="services-heading" className="bg-[#0D0D0D]">
+        <div className="max-w-[1400px] mx-auto px-4 md:px-8 pt-20 md:pt-32 grid gap-5 md:grid-cols-12 md:gap-8">
+          <h2
+            id="services-heading"
+            className="md:col-span-5 text-2xl md:text-3xl leading-snug text-white"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            Photo, video and social media for northern New Jersey
+          </h2>
+          <div className="md:col-span-7 max-w-xl" style={{ fontFamily: 'var(--font-body)' }}>
+            <p className="text-base md:text-lg leading-relaxed text-[#F5F5F5]">
+              Davidsons Lens is a photography and video business in Bernardsville, NJ. I help small
+              businesses and brands look as good online as they are in person, and I photograph
+              people, families and their dogs. I work across Somerset County, Morris County and the
+              rest of northern New Jersey.
+            </p>
+            <div className="mt-10 space-y-10">
+              {offerings.map(({ id, href, title, text, links }) => (
+                <div key={id}>
+                  <h3
+                    id={id}
+                    className="text-xl md:text-2xl leading-snug text-white"
+                    style={{ fontFamily: 'var(--font-display)' }}
+                  >
+                    <Link href={href} className={textLink}>
+                      {title}
+                    </Link>
+                  </h3>
+                  <p className="mt-3 text-base md:text-lg leading-relaxed text-[#F5F5F5]">{text}</p>
+                  {links && (
+                    <ul
+                      aria-label={`${title} specialties`}
+                      className="mt-3 flex flex-wrap gap-x-6 md:gap-x-8"
+                    >
+                      {links.map(({ href: linkHref, label }) => (
+                        <li key={linkHref}>
+                          <Link
+                            href={linkHref}
+                            className={`inline-block py-2 text-xs md:text-sm tracking-[0.2em] uppercase text-[#F5F5F5] ${textLink}`}
+                          >
+                            {label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
+            </div>
+            <div className="mt-12">
+              <CTAButton href="/contact" label="Book a shoot" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <SectionRule />
       {/* Introduction — text only until a verified portrait of James is available. */}
       <section aria-labelledby="intro-heading" className="bg-[#0D0D0D]">
-        <div className="max-w-[1400px] mx-auto px-4 md:px-8 pt-20 md:pt-32 grid gap-5 md:grid-cols-12 md:gap-8">
+        <div className="max-w-[1400px] mx-auto px-4 md:px-8 pt-12 md:pt-16 grid gap-5 md:grid-cols-12 md:gap-8">
           <h2
             id="intro-heading"
             className="md:col-span-5 text-2xl md:text-3xl leading-snug text-white"
@@ -135,38 +197,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* What the business does and where (descriptive text for search), same grid as the intro. */}
-      <SectionRule />
-      <section aria-labelledby="services-heading" className="bg-[#0D0D0D]">
-        <div className="max-w-[1400px] mx-auto px-4 md:px-8 pt-12 md:pt-16 grid gap-5 md:grid-cols-12 md:gap-8">
-          <h2
-            id="services-heading"
-            className="md:col-span-5 text-2xl md:text-3xl leading-snug text-white"
-            style={{ fontFamily: 'var(--font-display)' }}
-          >
-            Photography and video in northern New Jersey
-          </h2>
-          <div className="md:col-span-7 max-w-xl" style={{ fontFamily: 'var(--font-body)' }}>
-            <p className="text-base md:text-lg leading-relaxed text-[#F5F5F5]">
-              Davidsons Lens is a photography and video business based in Bernardsville, NJ. I work
-              with individuals, families, dog owners, musicians and small businesses across
-              Somerset County, Morris County and the rest of northern New Jersey.
-            </p>
-            <ul className="mt-8 space-y-5">
-              {services.map(({ href, label, text }) => (
-                <li key={href} className="text-base md:text-lg leading-relaxed text-[#F5F5F5]">
-                  <Link href={href} className={`text-[#F5F5F5] ${textLink}`}>
-                    {label}
-                  </Link>
-                  <span className="block">{text}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* The homepage's one contact invitation (the hero keeps only the nav's Contact link). */}
+      {/* Closing contact invitation (the other inquiry button ends the services section; the hero
+          keeps only the nav's Contact link). */}
       <SectionRule />
       <section aria-labelledby="contact-invite-heading" className="bg-[#0D0D0D]">
         <div className="max-w-2xl mx-auto px-6 pt-12 md:pt-16 pb-20 md:pb-28 text-center">
