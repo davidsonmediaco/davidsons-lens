@@ -9,9 +9,9 @@ const heroImage = {
 
 export const metadata: Metadata = pageMetadata({
   path: '/photo/business',
-  title: 'Food & Small Business Photographer in NJ',
+  title: 'Small Business & Brand Photographer in NJ',
   description:
-    'Small business photography and video in Bernardsville, NJ. High quality visuals that build trust and pull customers in. Serving northern New Jersey.',
+    'Small business and brand photography and video in Bernardsville, NJ. Products, spaces and people, shot to build trust and pull customers in. Northern NJ.',
   image: heroImage,
 })
 

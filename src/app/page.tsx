@@ -66,7 +66,7 @@ const services: { href: string; label: string; text: string }[] = [
   {
     href: '/photo/business',
     label: 'Small business photography',
-    text: 'Food, drinks, products and spaces for cafes, bakeries and other small businesses.',
+    text: 'Your products, your space and the people behind your business.',
   },
   {
     href: '/video',
