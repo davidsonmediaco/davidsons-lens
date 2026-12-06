@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
   path: '/contact',
   title: 'Book a Shoot in Bernardsville, NJ',
   description:
-    "Get in touch with Davidsons Lens. Photography, video, social media, and creative services in Bernardsville, NJ. Let's work together.",
+    'Book a photo or video shoot, or ask about social media management. Davidsons Lens is based in Bernardsville, NJ and works across northern New Jersey.',
 })
 
 export default function ContactPage() {

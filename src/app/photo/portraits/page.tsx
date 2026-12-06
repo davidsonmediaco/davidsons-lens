@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
   path: '/photo/portraits',
   title: 'Portrait Photographer in Bernardsville, NJ',
   description:
-    'Professional portrait photography in Bernardsville, NJ. Serving musicians, creatives, and individuals across Somerset County and northern New Jersey.',
+    'Portrait photography in Bernardsville, NJ: headshots, personal portraits and family sessions for individuals and families across northern New Jersey.',
   image: heroImage,
 })
 

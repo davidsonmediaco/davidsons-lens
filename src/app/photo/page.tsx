@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
   path: '/photo',
   title: 'Photography in Bernardsville & Northern NJ',
   description:
-    'Photography portfolio by Davidsons Lens — portraits, dogs, music, and business photography across northern New Jersey.',
+    'Photography in Bernardsville, NJ: small business and brand, portraits, dogs and music. Browse the galleries and book a shoot anywhere in northern New Jersey.',
 })
 
 export default function PhotoPage() {

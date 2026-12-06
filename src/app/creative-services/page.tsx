@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
   path: '/creative-services',
   title: 'Social Media Management in Bernardsville, NJ',
   description:
-    'Social media management, consulting, and creative services from Davidsons Lens in Bernardsville, NJ.',
+    'Social media management in Bernardsville, NJ: consistent posting, content creation and strategy, or a one-hour consulting session. Serving northern NJ.',
 })
 
 export default function CreativeServicesPage() {
@@ -22,8 +22,8 @@ export default function CreativeServicesPage() {
           <div className="max-w-4xl mx-auto px-6 pt-16 pb-12">
             <PageTitle
               className="text-4xl sm:text-5xl md:text-7xl mb-6"
-              title="Creative Services"
-              subtitle="Social media management and consulting in Bernardsville, NJ"
+              title="Social Media Services"
+              subtitle="Management and consulting for businesses in Bernardsville and northern New Jersey"
             />
             <div className="w-12 h-px bg-[#C9A84C] mb-10" />
             <p
