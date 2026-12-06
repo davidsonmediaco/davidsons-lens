@@ -407,3 +407,8 @@ Owner said "fix all the code-only items and show me". Done on a branch, built an
 - Owner said "deploy". Fast-forwarded `seo-homepage-text` into main, pushed, pulled + built in place on the server, PM2 online. Warmed 366/366 image variants (0 failures, 8s).
 - Live check: all 10 indexable pages 200 with their own canonical and one H1; homepage has `<main>`, the services section (216 words of main text), the two section rules, business JSON-LD, and no "food and drink" wording; http/www still 301 to https apex; 0 broken images, no sideways overflow.
 - Rollback backup stays at `/home/ubuntu/backups/seo-20261206/` (see `docs/ROLLBACK-seo-20261206.md`); delete it once the change has been accepted for a while.
+
+## 2026-12-06 — "Food and drink" replaced with "small business" site-wide (local, NOT deployed)
+
+- Owner: anything saying "food and drink business" should say "small business". Changed the Business gallery H1 line to "for small businesses in northern New Jersey" and the `/photo` Business card audience to "For small businesses." No other "food and drink" wording remains in tracked files. Supersedes the 2026-11-11 "food and drink only" Business copy rule.
+- Left as is (not "food and drink" wording): Business page title "Food & Small Business Photographer in NJ", JSON-LD `knowsAbout` "Food and small business photography", image alt text describing food photos, and the homepage line "Food, drinks, products and spaces for cafes, bakeries and other small businesses."

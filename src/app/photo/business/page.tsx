@@ -36,7 +36,7 @@ export default function BusinessPage() {
       path="/photo/business"
       category="Business"
       heading="Business Photography"
-      subheading="for food and drink businesses in northern New Jersey"
+      subheading="for small businesses in northern New Jersey"
       heroImage={heroImage}
       description={`First impressions happen before a customer ever walks through your door. The photos and videos representing your business tell people whether you take pride in what you do before they've had a chance to find out for themselves.
 

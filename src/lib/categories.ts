@@ -37,7 +37,7 @@ export const categories: PhotoCategory[] = [
   {
     href: '/photo/business',
     label: 'Business',
-    audience: 'For food and drink businesses.',
+    audience: 'For small businesses.',
     description: 'Cafes, bakeries, and product.',
     image: '/assets/business/sobol-acai-bowls-spread-nj.jpg',
     alt: 'SoBol acai bowls — food and brand photography, Davidsons Lens, New Jersey',
