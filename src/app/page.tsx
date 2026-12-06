@@ -46,7 +46,7 @@ const heroImages: { src: string; alt: string; position?: string }[] = [
 
 // "What I photograph" section: plain descriptive text so search engines (and visitors) can
 // tell what the business does and where, plus a crawlable link to every service page.
-// Food and drink only for Business (no salons, retail or offices). No prices here.
+// Business is described as small business (owner's wording, 2026-12-06). No prices here.
 const services: { href: string; label: string; text: string }[] = [
   {
     href: '/photo/portraits',
@@ -65,8 +65,8 @@ const services: { href: string; label: string; text: string }[] = [
   },
   {
     href: '/photo/business',
-    label: 'Food and drink business photography',
-    text: 'Food, drinks, products and spaces for cafes, bakeries and other food and drink businesses.',
+    label: 'Small business photography',
+    text: 'Food, drinks, products and spaces for cafes, bakeries and other small businesses.',
   },
   {
     href: '/video',
@@ -138,7 +138,7 @@ export default function HomePage() {
           <div className="md:col-span-7 max-w-xl" style={{ fontFamily: 'var(--font-body)' }}>
             <p className="text-base md:text-lg leading-relaxed text-[#F5F5F5]">
               Davidsons Lens is a photography and video business based in Bernardsville, NJ. I work
-              with individuals, families, dog owners, musicians and food and drink businesses across
+              with individuals, families, dog owners, musicians and small businesses across
               Somerset County, Morris County and the rest of northern New Jersey.
             </p>
             <ul className="mt-8 space-y-5">
