@@ -10,7 +10,7 @@ export default function Footer() {
           <div>
             <p
               className="text-xl text-white tracking-widest uppercase mb-3"
-              style={{ fontFamily: 'var(--font-display)' }}
+              style={{ fontFamily: 'var(--font-page-title)' }}
             >
               Davidsons Lens
             </p>

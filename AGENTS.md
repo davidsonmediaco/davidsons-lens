@@ -47,7 +47,8 @@ is `#F5F5F5`. `#A0A0A0` is strictly for secondary UI. Never introduce a third gr
 **Typography:** headings use `style={{ fontFamily: 'var(--font-display)' }}` (Playfair serif);
 everything else `var(--font-body)` (Outfit). Exception (owner, 2026-12-06): the big title line of
 every interior page H1 (`PageTitle`) is Anton (`var(--font-page-title)`, defined in `:root` in
-`globals.css`); section headings and the homepage stay Playfair. Nav/labels/buttons are uppercase with wide
+`globals.css`), and so is the "Davidsons Lens" wordmark in `HomeHeader`, `Navigation` and `Footer`;
+section headings and the rest of the homepage stay Playfair. Nav/labels/buttons are uppercase with wide
 tracking (`tracking-[0.2em]`–`[0.3em]`). Gold hairline divider: `w-12 h-px bg-[#C9A84C]`.
 
 **Buttons:** sharp corners — **no rounded corners anywhere**, with ONE owner-requested exception

@@ -49,7 +49,7 @@ export default function Navigation() {
           <Link
             href="/"
             className="font-display text-base md:text-2xl text-white tracking-[0.18em] md:tracking-widest uppercase hover:text-[#C9A84C] transition-colors duration-300"
-            style={{ fontFamily: 'var(--font-display)' }}
+            style={{ fontFamily: 'var(--font-page-title)' }}
           >
             Davidsons Lens
           </Link>

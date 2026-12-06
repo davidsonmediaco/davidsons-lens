@@ -50,7 +50,7 @@ export default function HomeHeader() {
       <div className="max-w-[1400px] mx-auto px-4 md:px-8 h-14 md:h-[72px] flex items-center justify-between gap-4">
         <p
           className="whitespace-nowrap text-[17px] md:text-xl uppercase tracking-[0.12em] text-white"
-          style={{ fontFamily: 'var(--font-display)' }}
+          style={{ fontFamily: 'var(--font-page-title)' }}
         >
           Davidsons Lens
         </p>

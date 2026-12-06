@@ -455,3 +455,4 @@ Owner said "fix all the code-only items and show me". Done on a branch, built an
 - Anton loaded with next/font (self-hosted, weight 400, no CSP change) as `--font-anton`; `--font-page-title` (Anton, Impact, Arial Narrow) lives in a plain `:root` block in `globals.css`.
 - Pitfall: a variable added inside `@theme inline` that is only used from a JSX inline style is dropped by Tailwind v4 (resolved to nothing, so the title silently stayed Playfair). Define such variables in `:root`.
 - Checked all 9 interior pages at 320 and 1440: computed font Anton, no overflow.
+- Same day: owner asked for the "Davidsons Lens" heading in Anton too. The wordmark now uses `var(--font-page-title)` in all three places: `HomeHeader` (homepage), `Navigation` (interior pages) and `Footer`. Sizes and letter spacing unchanged; Anton is narrower, so the interior phone header now fits the name on one line at 320px (it wrapped before). Checked 320 and 1440, no overflow.
