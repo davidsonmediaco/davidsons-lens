@@ -443,3 +443,8 @@ Owner said "fix all the code-only items and show me". Done on a branch, built an
 - Owner asked for Desktop `baseball cookie deco.jpg` as the Business cover. It is pixel-identical to the existing `baker-decorating-baseball-cookies-overhead-nj.jpg` (3456x5184), so no new asset; the cover now points at that file with `position: 'center 42%'`. `GallerySubPage` `heroImage` gained an optional `position` (object-position) because the cover is a wide band and this photo is tall. It is also the page's share image.
 - Removed `san-remo-espresso-machine-detail-nj.jpg` (green/gold espresso machine, the old cover) from the cover, the gallery list and `public/assets/business` (git rm; still in history). Its full-size original was MOVED (not deleted) to the gitignored `archive/removed-2026-12-06/_originals/business/`. Do not re-add. Business gallery is now 11 photos. The other San Remo photo (`san-remo-espresso-machine-nj.jpg`, close-up of the SANREMO badge) was kept.
 - Checked at 1440 and 375: cover loads, cookie and piping hands visible, no overflow, 0 references to the removed file.
+
+## 2026-12-06 (deploy) — 9257c65 live: descriptions/H1 review + Business cover swap
+
+- Owner said "deploy". Fast-forwarded `seo-meta-review` into main, pushed, pulled + built in place on the server, PM2 online, warmed 360/360 image variants (0 failures; 6 fewer than before because the espresso photo is gone).
+- Live check: rendered titles, H1s, descriptions, og/twitter tags and canonicals on all 10 pages identical to the local build; no duplicates; brand once per title. Business cover = baseball cookie photo (also og:image), 0 references to the removed espresso photo, its old URL returns 404.
