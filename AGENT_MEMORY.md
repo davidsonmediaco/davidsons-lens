@@ -401,3 +401,9 @@ Owner said "fix all the code-only items and show me". Done on a branch, built an
 - Same day: owner changed the new section's wording from "food and drink" to "small business" (paragraph, link label "Small business photography", and its line "...cafes, bakeries and other small businesses"). This supersedes the 2026-11-11 "food and drink only" rule for this section. The Business gallery page (H1 line "for food and drink businesses", `/photo` card) still says food and drink; not changed.
 - Same day: owner said the bottom text sections looked like "chunks of text" with no separation. Added `SectionRule` in `page.tsx`: a thin full-width line (`h-px bg-white/10`, inside the 1400px container) before the services section and before the contact invitation; those sections' top padding dropped to `pt-12 md:pt-16` so the line sits between them. Checked at 853 and 375 wide, no overflow.
 - Owner approved the section rules ("Looks good") and had already reviewed the section wording (asked only for the small-business change). Ready to deploy on the owner's word.
+
+## 2026-12-06 (deploy) — a1f581b live: homepage services section + section rules
+
+- Owner said "deploy". Fast-forwarded `seo-homepage-text` into main, pushed, pulled + built in place on the server, PM2 online. Warmed 366/366 image variants (0 failures, 8s).
+- Live check: all 10 indexable pages 200 with their own canonical and one H1; homepage has `<main>`, the services section (216 words of main text), the two section rules, business JSON-LD, and no "food and drink" wording; http/www still 301 to https apex; 0 broken images, no sideways overflow.
+- Rollback backup stays at `/home/ubuntu/backups/seo-20261206/` (see `docs/ROLLBACK-seo-20261206.md`); delete it once the change has been accepted for a while.
