@@ -485,3 +485,12 @@ Owner said "fix all the code-only items and show me". Done on a branch, built an
 - Owner asked to fix the privacy issue. Removed from tracked files: the owner's home IP history, the server's public IP (AGENT_MEMORY + rollback doc), internal business pricing and a past project fee. Moved to the gitignored `private/ops-notes.md` (`/private/` added to `.gitignore`); service-page answers stay in the gitignored `drafts/`.
 - Audit of full git history: no `.env`, `.pem`, preview secret, nginx config with secret, or API keys were ever committed. The removed details are still in OLD commits; scrubbing history needs a history rewrite + force push (not done; owner's call).
 - Rule going forward: never write IPs, internal prices, client fees or other private facts into tracked files; put them in `private/` or `drafts/`.
+
+## 2026-12-06 — Git history rewritten to remove private details (force-pushed)
+
+- Owner asked to scrub old commits too. `git filter-branch --index-filter` rewrote `AGENT_MEMORY.md` and `docs/ROLLBACK-seo-20261206.md` in every commit on all local branches and tags: IPs became `<server-ip>` / `<home-ip>`, internal pricing removed. 54 of 74 commits got new IDs (first changed: the nginx maintenance-mode commit). Verified 0 commits still contain the details; the current files did not change. Force-pushed `main` with a lease. GitHub had no PRs and no forks; the remote branch `claude/sobol-instagram-audit-o3Ogq` was never affected and was left alone.
+- **Commit IDs in entries above this one are the OLD (pre-rewrite) IDs.** Old -> new map: gitignored `private/commit-map-pre-scrub.txt` (for example 9c6a86e -> da9aa28, 6b91725 -> cf52bde). The rollback doc now uses `da9aa28`.
+- Server repo realigned once (`git fetch && git reset --hard origin/main`; no site files differed, so no rebuild). `git pull --ff-only` works again. The server's backups still hold old history (private, fine).
+- Full pre-rewrite backup: `C:\Users\james\backups\davidsons-lens-pre-scrub-20261206.bundle` (contains the private details; keep it off GitHub).
+- GitHub still serves old commits by direct ID until GitHub Support purges cached views. That request is the owner's to send; the details are in gitignored `private/github-support-purge.md`.
+- Any other clone made before this rewrite must be re-cloned or reset; never push from an old clone (it would bring the old history back).

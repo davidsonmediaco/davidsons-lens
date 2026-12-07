@@ -10,10 +10,10 @@
 
 ## Known-good state before the change
 
-- Production commit: `9c6a86e` (local tag `pre-seo-20261206`).
+- Production commit: `da9aa28` (local tag `pre-seo-20261206`). It was `9c6a86e` before the 2026-12-06 history rewrite; same files.
 - Private backup on the server (outside the web root, `chmod 700`, files `600`):
   `/home/ubuntu/backups/seo-20261206/`
-  - `deployed-commit.txt`: the commit that was live (`9c6a86e…`)
+  - `deployed-commit.txt`: the commit that was live (`9c6a86e…`, which is `da9aa28` after the history rewrite)
   - `next-build.tgz`: the live `.next` build (cache excluded)
   - `repo-at-deploy.bundle`: git bundle of the deployed history
   - `nginx-davidsons-lens.conf`: the live nginx site config (contains the preview secret, keep private)
@@ -23,7 +23,7 @@
 ```bash
 ssh -i <key> ubuntu@<server-ip>   # IP in the gitignored private/ops-notes.md
 cd ~/davidsons-lens
-git reset --hard 9c6a86e           # source back to the known-good commit
+git reset --hard da9aa28           # source back to the known-good commit
 mv .next .next-seo-failed && tar -xzf /home/ubuntu/backups/seo-20261206/next-build.tgz && pm2 restart davidsons-lens
 ```
 
