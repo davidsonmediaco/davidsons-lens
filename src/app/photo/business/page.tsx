@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
 import { pageMetadata } from '@/lib/seo'
+import Link from 'next/link'
 import GallerySubPage from '@/components/GallerySubPage'
+import ServiceDetails from '@/components/ServiceDetails'
+import { textLink } from '@/lib/text-link'
 
 // Cover chosen by the owner (2026-12-06). Tall photo in a wide band: `position` keeps the
 // turntable cookie and both hands in frame on desktop and phones.
@@ -32,6 +35,78 @@ const images: { src: string; alt: string }[] = [
   { src: '/assets/business/cookie-decorator-piping-baseball-stitches-nj.jpg', alt: 'Hands piping red baseball stitches onto an iced cookie on a turntable — small business food photography NJ — Davidsons Lens' },
 ]
 
+// Booking details. Every fact here is owner-supplied (2026-12-06): starting prices shown on purpose
+// (owner: to weed out people who aren't serious), twice-a-month visits, 14+ pieces per two weeks,
+// previews same day/night, first piece in 48-72 hours, phone call 15-30 min, $50 beyond 25 miles,
+// usage agreed on the call, tag or collab, portfolio unless NDA, no guaranteed results.
+// Do not add promises, policies or numbers that are not in drafts/service-pages-draft.md answers.
+const businessDetails = (
+  <ServiceDetails
+    id="business"
+    intro="Two ways to work together. The price depends on what your business needs, and we settle the details on a quick call before anything is booked."
+    offers={[
+      {
+        title: 'One-time shoot',
+        price: 'From $500',
+        text: 'Photo and video from the same shoot, for a specific need: an ad campaign, new team headshots, fresh photos for your website, or whatever you need covered.',
+      },
+      {
+        title: 'Monthly content',
+        price: 'From $1,500 a month',
+        text: (
+          <>
+            I come in twice a month and capture new content. You get at least 14 pieces for every
+            two weeks of posting: 14 videos, with photos on top. I send it to you to post, or I post
+            it for you if I&apos;m also{' '}
+            <Link href="/creative-services" className={textLink}>
+              managing your social media
+            </Link>
+            .
+          </>
+        ),
+      },
+    ]}
+    note="Shoots happen at your business. If you'd rather use a rented studio or another location, that works too, and any rental cost is yours. Locations more than 25 miles from Bernardsville add a flat $50 for tolls, gas and time."
+    steps={[
+      {
+        title: 'A free phone call',
+        text: "15 to 30 minutes. We talk through what you need and whether we're the right fit. I talk to every business before booking anything.",
+      },
+      {
+        title: 'Shoot day',
+        text: 'At your business, or wherever we agreed.',
+      },
+      {
+        title: 'Previews that night',
+        text: 'You see previews the same day or that night. Your first finished piece arrives 48 to 72 hours after the shoot.',
+      },
+      {
+        title: 'Put it to work',
+        text: 'Use it the way we agreed on the call. When it goes on social media, tag me in the photo and the caption.',
+      },
+    ]}
+    questions={[
+      {
+        q: 'How can we use the photos and video?',
+        a: "However we agree on our call. I'm flexible, and I'm here to work in your favor. On social media I ask for a tag in the photo and the caption, or a collab post if it doesn't get in the way of what you're promoting.",
+      },
+      {
+        q: 'Will you post our content before we do?',
+        a: "No. Nothing goes up on my end until you've had your use out of it. After that I may show the work in my portfolio, unless we've signed an NDA.",
+      },
+      {
+        q: 'Can you guarantee more followers or sales?',
+        a: 'No, unless we set a specific goal together. What I deliver is a sharper look for your brand, more awareness, and a steady presence in front of your customers.',
+      },
+      {
+        q: 'How often should we post?',
+        a: 'I suggest two to three times a day. It keeps you in front of your customers, keeps you moving through the algorithms, and keeps eyes on your brand.',
+      },
+    ]}
+    cta={{ label: 'Book a free call', href: '/contact' }}
+  />
+)
+
 export default function BusinessPage() {
   return (
     <GallerySubPage
@@ -49,6 +124,7 @@ Whether it's your products, your space, or the people behind the counter that ma
 Based in Bernardsville, NJ working with small businesses and brands across Somerset County, Morris County, and northern New Jersey.`}
       aboutBlurb="Small business photography and video in Bernardsville, NJ. Building trust and pulling customers in through high quality visuals. Serving businesses across northern New Jersey."
       images={images}
+      details={businessDetails}
     />
   )
 }

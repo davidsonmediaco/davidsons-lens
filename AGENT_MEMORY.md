@@ -494,3 +494,11 @@ Owner said "fix all the code-only items and show me". Done on a branch, built an
 - Full pre-rewrite backup: `C:\Users\james\backups\davidsons-lens-pre-scrub-20261206.bundle` (contains the private details; keep it off GitHub).
 - GitHub still serves old commits by direct ID until GitHub Support purges cached views. That request is the owner's to send; the details are in gitignored `private/github-support-purge.md`.
 - Any other clone made before this rewrite must be re-cloned or reset; never push from an old clone (it would bring the old history back).
+
+## 2026-12-06 — Business page: booking details (branch `service-pages`, NOT deployed)
+
+- New reusable `src/components/ServiceDetails.tsx`: "What you can book" (offer cards with starting price), a practical note, "How it works" (numbered steps), "Questions", and its own inquiry button. Server-rendered. `GallerySubPage` takes an optional `details` prop, shown after the gallery in place of the generic CTA.
+- `/photo/business` now shows (all owner-supplied 2026-12-06): one-time shoot from $500 (photo + video), monthly content from $1,500 a month (twice-a-month visits, at least 14 pieces per two weeks of posting), shoots at the client's location (studio/other location at the client's cost), flat $50 beyond 25 miles from Bernardsville, free 15-30 minute phone call first, previews same day/night, first finished piece in 48-72 hours, usage agreed on the call, tag/collab request, portfolio use unless NDA, no guaranteed results. Button "Book a free call" -> /contact. Prices are shown on purpose (owner: weed out people who aren't serious).
+- FAQ wording was written from the owner's facts at his request; he has not explicitly approved the final wording yet.
+- "25 miles from Bernardsville": the owner said "from my location"; Bernardsville is the assumed base.
+- Checked 1440 and 375: Anton headings, no overflow, content in the server HTML, no em dashes; build passes.

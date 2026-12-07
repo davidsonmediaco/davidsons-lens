@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import Footer from '@/components/Footer'
@@ -26,6 +27,9 @@ interface GallerySubPageProps {
   description: string
   aboutBlurb: string
   images: { src: string; alt: string }[]
+  /** Optional booking details (offers, steps, questions) shown after the gallery. When set, it
+   *  brings its own inquiry button, so the generic one is not shown. */
+  details?: ReactNode
 }
 
 export default function GallerySubPage({
@@ -37,6 +41,7 @@ export default function GallerySubPage({
   description,
   aboutBlurb,
   images,
+  details,
 }: GallerySubPageProps) {
   const otherGalleries = categories.filter(c => c.href !== path)
 
@@ -133,12 +138,14 @@ export default function GallerySubPage({
           </div>
         </ScrollReveal>
 
-        {/* CTA */}
-        <ScrollReveal delay={0.2}>
-          <div className="flex justify-center py-16">
-            <CTAButton />
-          </div>
-        </ScrollReveal>
+        {/* Booking details (with their own inquiry button), or the generic CTA */}
+        {details ?? (
+          <ScrollReveal delay={0.2}>
+            <div className="flex justify-center py-16">
+              <CTAButton />
+            </div>
+          </ScrollReveal>
+        )}
 
         {/* Links to the other galleries, so every gallery leads to the rest. */}
         <ScrollReveal delay={0.1}>
