@@ -509,3 +509,8 @@ Owner said "fix all the code-only items and show me". Done on a branch, built an
 - `selected-work.ts` row 2 (single full-width standout): `outdoor-headshot-portrait-nj.jpg` -> the new photo (both wide, so the row keeps its look). The bearded headshot stays in the Portraits gallery. The new photo is also in Portraits, 2nd, before the denim portrait (gallery now 20).
 - AGENTS.md pricing rule updated: business starting prices are now public by owner decision; private facts stay in `private/` / `drafts/`.
 - Checked 1440 and 375: loads, 0 broken, no overflow; build passes.
+
+## 2026-12-06 (deploy) — 8075d2e live: Business booking details + Warren portrait
+
+- Owner said "deploy". Fast-forwarded `service-pages` into main, pushed, pulled + built in place, PM2 online, warmed 372/372 image variants. Live: `/photo/business` shows What you can book (from $500 / from $1,500 a month), How it works, Questions, "Book a free call"; headings Anton, one H1, no overflow. Homepage standout row is the Warren portrait (bearded headshot gone from the homepage, still in Portraits); Portraits has Warren, the bearded headshot and the denim portrait. Titles/descriptions/H1s still unique.
+- Next on the service-pages brief: portraits & dogs (confirm the October package and how the new $50-beyond-25-miles travel rule relates to "free within 10 miles"), then video. Open questions are in `drafts/service-pages-draft.md`.
