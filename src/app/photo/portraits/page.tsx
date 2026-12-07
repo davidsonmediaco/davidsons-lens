@@ -17,6 +17,7 @@ export const metadata: Metadata = pageMetadata({
 
 const images: { src: string; alt: string }[] = [
   { src: '/assets/portraits/outdoor-headshot-portrait-nj.jpg', alt: 'Outdoor mens headshot portrait in New Jersey — Davidsons Lens' },
+  { src: '/assets/portraits/man-white-beard-flat-cap-motorcycle-field-portrait-nj.jpg', alt: 'Man with a long white beard, flat cap and plaid vest beside a blue motorcycle in an open field — portrait photography in New Jersey — Davidsons Lens' },
   { src: '/assets/portraits/denim-headshot-portrait-nj.jpg', alt: 'Denim headshot portrait session in New Jersey — Davidsons Lens' },
   { src: '/assets/portraits/woman-eyes-close-up-portrait-nj.jpg', alt: "Extreme close-up of a woman's green eyes framed between her hands — portrait photography in New Jersey — Davidsons Lens" },
   { src: '/assets/portraits/water-portrait-bernardsville-nj.jpg', alt: 'Cinematic waterside portrait in Bernardsville, NJ — Davidsons Lens' },

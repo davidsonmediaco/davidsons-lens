@@ -148,8 +148,11 @@ that caused a black flash between slides.
    `hello@davidsonslens.com`. Social icons live in `SocialLinks.tsx`.
 7. **Pricing wording is owner-approved:** Portraits/Dogs from $250 (45 min, 1 location, 15 images,
    3-5 day turnaround, travel free within 10 miles); Video from $750 (2-hour shoot, 3-5 reels or
-   one long-form cut into 3-5 reels, 3 revisions); small business is intentionally NOT priced
-   publicly ("Let's talk"). Do not publish business numbers.
+   one long-form cut into 3-5 reels, 3 revisions). Small business: owner decided 2026-12-06 to SHOW
+   starting prices (one-time shoot from $500, monthly content from $1,500 a month; "to weed out
+   people who aren't serious"); see `ServiceDetails` on `/photo/business`. Never publish internal
+   numbers or anything beyond what the owner supplied. The repo is PUBLIC: private facts and
+   owner answers live in the gitignored `private/` and `drafts/` folders, never in tracked files.
 8. Category data (homepage grid + `/photo`) lives in `src/lib/categories.ts`.
 
 ## Deploying

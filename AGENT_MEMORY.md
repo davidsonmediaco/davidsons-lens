@@ -502,3 +502,10 @@ Owner said "fix all the code-only items and show me". Done on a branch, built an
 - FAQ wording was written from the owner's facts at his request; he has not explicitly approved the final wording yet.
 - "25 miles from Bernardsville": the owner said "from my location"; Bernardsville is the assumed base.
 - Checked 1440 and 375: Anton headings, no overflow, content in the server HTML, no em dashes; build passes.
+
+## 2026-12-06 — Warren headshot on homepage + Portraits (branch `service-pages`, NOT deployed)
+
+- Owner: replace the big-beard headshot on the homepage with `WARRENJPG-1` from the LaCie drive (`PHOTOGRAPHY\PEOPLE\WARREN\FINALS FOR WARREN`; the drive mounted as **F:** this time, not E:; check `Get-PSDrive` if a path is missing). Added as `public/assets/portraits/man-white-beard-flat-cap-motorcycle-field-portrait-nj.jpg` via the optimizer (5184x3456 -> 2400x1600, 289 KB, EXIF description, no GPS).
+- `selected-work.ts` row 2 (single full-width standout): `outdoor-headshot-portrait-nj.jpg` -> the new photo (both wide, so the row keeps its look). The bearded headshot stays in the Portraits gallery. The new photo is also in Portraits, 2nd, before the denim portrait (gallery now 20).
+- AGENTS.md pricing rule updated: business starting prices are now public by owner decision; private facts stay in `private/` / `drafts/`.
+- Checked 1440 and 375: loads, 0 broken, no overflow; build passes.

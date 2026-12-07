@@ -56,14 +56,16 @@ export const selectedWork: WorkRow[] = [
       },
     ],
   },
-  // Standout: direct eye contact, full width, and a switch to deep green.
+  // Standout: a wide outdoor portrait, full width, open sky and field.
+  // (The close bearded headshot was here until 2026-12-06; the owner swapped in this photo.
+  // That headshot stays in the Portraits gallery.)
   {
     photos: [
       {
-        src: '/assets/portraits/outdoor-headshot-portrait-nj.jpg',
-        alt: 'Close portrait of a bearded man looking straight at the camera in front of green trees — portrait photography, New Jersey',
-        width: 2048,
-        height: 1214,
+        src: '/assets/portraits/man-white-beard-flat-cap-motorcycle-field-portrait-nj.jpg',
+        alt: 'Man with a long white beard, flat cap and plaid vest beside a blue motorcycle in an open field — portrait photography, New Jersey',
+        width: 2400,
+        height: 1600,
       },
     ],
   },
