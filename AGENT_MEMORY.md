@@ -474,3 +474,9 @@ Owner said "fix all the code-only items and show me". Done on a branch, built an
 ## 2026-12-06 (deploy) — 6b91725 live: homepage family photo + Portraits addition
 
 - Owner said "deploy". Fast-forwarded `homepage-dad-son` into main (branch was local only), pushed, pulled + built in place on the server, PM2 online, warmed 366/366 image variants. Live: homepage Selected Work shows the new autumn family photo (denim portrait no longer on the homepage), Portraits gallery has the new photo AND still the denim portrait, headings Anton, no overflow, titles/descriptions/H1s unique.
+
+## 2026-12-06 — Service pages work started (branch `service-pages`, nothing public changed)
+
+- Owner brief: make service pages say what clients can book, starting with the highest priorities (small business & brand, then portraits & dogs, then video). No invented prices, policies, delivery promises or experience; unanswered details stay private; no town pages.
+- The GitHub repo is PUBLIC, so owner answers and unconfirmed facts live in the gitignored `drafts/service-pages-draft.md` (added `/drafts/` to `.gitignore`). Do not copy private pricing into this file or any tracked file.
+- Business direction (owner, 2026-12-06): one-time shoots (photo + video) and monthly content (two visits a month); free intro / "qualifying" call; NO guaranteed results unless a specific goal is agreed, so public copy must never promise growth, sales or reach. Numbers and the rest of the answers are in the draft. The owner is still answering the rest of priority 1.

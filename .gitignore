@@ -49,3 +49,6 @@ deploy/nginx/davidsons-lens.conf
 
 # removed sections kept locally for later (sports returning soon); never ship
 /archive/
+
+# private working drafts (unconfirmed facts, open questions); the repo is public, never commit
+/drafts/
