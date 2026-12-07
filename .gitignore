@@ -52,3 +52,4 @@ deploy/nginx/davidsons-lens.conf
 
 # private working drafts (unconfirmed facts, open questions); the repo is public, never commit
 /drafts/
+/private/

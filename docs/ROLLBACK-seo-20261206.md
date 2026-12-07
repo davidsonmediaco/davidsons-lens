@@ -21,7 +21,7 @@
 ## Rollback, fast (no rebuild, about 10 seconds of restart)
 
 ```bash
-ssh -i <key> ubuntu@<server-ip>
+ssh -i <key> ubuntu@<server-ip>   # IP in the gitignored private/ops-notes.md
 cd ~/davidsons-lens
 git reset --hard 9c6a86e           # source back to the known-good commit
 mv .next .next-seo-failed && tar -xzf /home/ubuntu/backups/seo-20261206/next-build.tgz && pm2 restart davidsons-lens

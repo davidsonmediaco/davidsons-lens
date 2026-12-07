@@ -6,15 +6,14 @@ Durable operational context. Append dated entries; do not rewrite history.
 
 ## 2026-10-02 — Infrastructure facts (validated)
 
-- **Production**: single EC2 box `<server-ip>` (us-east-2 / Ohio), Ubuntu, 1 vCPU / 1 GB RAM
+- **Production**: single EC2 box (public IP in the gitignored `private/ops-notes.md`; us-east-2 / Ohio), Ubuntu, 1 vCPU / 1 GB RAM
   + 2 GB swap. Next.js runs under PM2 as `davidsons-lens` on :3000; nginx reverse-proxies
   :80/:443. Cloudflare sits in front (DNS + proxy). Let's Encrypt cert via certbot.
 - **Deploy path**: local build/commit → push to GitHub → SSH to box → `git pull` → `npm run build`
   → `pm2 restart davidsons-lens`. SSH key: `C:\Users\james\Documents\Claude\TestWeb.pem`.
 - **Recurring pitfall — SSH lockout**: the EC2 security group `sg-0d98684bae3908d62`
   (`launch-wizard-1`) pins inbound SSH (rule `sgr-0de58ca5582856ba3`) to a single `/32`.
-  The user's home IP is dynamic and has rotated at least 4 times (<home-ip> →
-  <home-ip> → <home-ip> → <home-ip>), silently breaking SSH each time while the
+  The user's home IP is dynamic and has rotated at least 4 times (history in the gitignored `private/ops-notes.md`), silently breaking SSH each time while the
   website stays up. **Always check SSH reachability before planning a deploy.** Ports 80/443
   are `0.0.0.0/0` and unaffected. Claude Code runs on the user's machine, so "my" egress IP
   and the user's IP are the same address.
@@ -110,7 +109,7 @@ Durable operational context. Append dated entries; do not rewrite history.
 
 ## 2026-10-05 (inputs) — Pricing + bio direction from owner
 
-- **Pricing decided:** Portraits and dogs "From $250"; Video "From $750"; consulting stays $150 / $50. Small business is deliberately NOT priced publicly (internal numbers kept private). Business CTA = free intro call, not a price.
+- **Pricing decided:** Portraits and dogs "From $250"; Video "From $750"; consulting stays $150 / $50. Small business is deliberately NOT priced publicly (internal numbers are kept in the gitignored `private/` notes, never in tracked files). Business CTA = free intro call, not a price.
 - Portraits are moving from unlimited deliverables to defined limits; the limits (session length, image count, locations, turnaround, travel radius, add-ons) are still to be supplied by the owner before the Services copy is written.
 - Typical effort per the owner: shoot plus travel 3-5 hours, editing 1-5 hours.
 - **Bio facts (owner-supplied, draft pending approval):** started shooting as a kid in New York; moved to NJ; first subject was his dog Charlie; practiced on best friend Gail, whose confidence in front of the camera led others to say the same; core promise is removing the intimidation of being on camera so people leave confident; business goal is following the owner and story behind a brand (no such client yet, so do not claim it as done); consulting covers posting consistency, content pillars, captions, hashtags, hooks, plus the psychology of following through. Nothing is published until the owner approves the wording.
@@ -394,7 +393,7 @@ Owner said "fix all the code-only items and show me". Done on a branch, built an
 ## 2026-12-06 — SEO re-audit vs September findings; homepage descriptive text (branch `seo-homepage-text`, NOT deployed)
 
 - Re-checked live (server and local `main` both at 9c6a86e): http, www and https-www all 301 to `https://davidsonslens.com`; the bare IP gets its connection closed (http and https); all 10 indexable pages have their own canonical; titles and H1s are descriptive; no H1 starts hidden; homepage has ProfessionalService + WebSite JSON-LD (hours every day 09:00-20:00), galleries have BreadcrumbList. Only open September item: thin homepage text (about 70 words of body copy) and the homepage had no `<main>` landmark.
-- SSH as `ubuntu` worked from <home-ip> (the security-group IP); an earlier timeout was most likely the dynamic-IP lockout described on 2026-10-02.
+- SSH as `ubuntu` worked from the owner's current IP (the one the security group allows); an earlier timeout was most likely the dynamic-IP lockout described on 2026-10-02.
 - Change: homepage wrapped in `<main>`; new section "Photography and video in northern New Jersey" after the intro (one paragraph + six service links with one-line descriptions, intro grid style, white text, gold-underlined links). Homepage main text 216 words. Copy written by Claude, NOT yet approved by the owner (owner-supplied copy elsewhere is untouched). Shared inline-link class moved to `src/lib/text-link.ts`.
 - Private server backup before deploy: `/home/ubuntu/backups/seo-20261206/` (live commit, `.next` tarball, git bundle, nginx config). Rollback steps in `docs/ROLLBACK-seo-20261206.md`; local tag `pre-seo-20261206` = 9c6a86e.
 - Not changed: nginx, Cloudflare (no API/dashboard access used), `X-Powered-By: Next.js` header still sent (`poweredByHeader: false` would hide it; not an SEO issue).
@@ -480,3 +479,9 @@ Owner said "fix all the code-only items and show me". Done on a branch, built an
 - Owner brief: make service pages say what clients can book, starting with the highest priorities (small business & brand, then portraits & dogs, then video). No invented prices, policies, delivery promises or experience; unanswered details stay private; no town pages.
 - The GitHub repo is PUBLIC, so owner answers and unconfirmed facts live in the gitignored `drafts/service-pages-draft.md` (added `/drafts/` to `.gitignore`). Do not copy private pricing into this file or any tracked file.
 - Business direction (owner, 2026-12-06): one-time shoots (photo + video) and monthly content (two visits a month); free intro / "qualifying" call; NO guaranteed results unless a specific goal is agreed, so public copy must never promise growth, sales or reach. Numbers and the rest of the answers are in the draft. The owner is still answering the rest of priority 1.
+
+## 2026-12-06 — Privacy scrub of tracked files (repo is PUBLIC)
+
+- Owner asked to fix the privacy issue. Removed from tracked files: the owner's home IP history, the server's public IP (AGENT_MEMORY + rollback doc), internal business pricing and a past project fee. Moved to the gitignored `private/ops-notes.md` (`/private/` added to `.gitignore`); service-page answers stay in the gitignored `drafts/`.
+- Audit of full git history: no `.env`, `.pem`, preview secret, nginx config with secret, or API keys were ever committed. The removed details are still in OLD commits; scrubbing history needs a history rewrite + force push (not done; owner's call).
+- Rule going forward: never write IPs, internal prices, client fees or other private facts into tracked files; put them in `private/` or `drafts/`.
