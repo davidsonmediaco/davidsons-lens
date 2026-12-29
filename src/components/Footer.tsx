@@ -4,8 +4,8 @@ import SocialLinks from '@/components/SocialLinks'
 
 export default function Footer({ path = '' }: { path?: string }) {
   return (
-    <footer className="bg-[#0D0D0D] border-t border-white/5 py-12 px-6">
-      <div className="max-w-7xl mx-auto">
+    <footer className={`bg-[#0D0D0D] border-t border-white/5 py-12 ${path === '/' ? '' : 'px-6'}`}>
+      <div className={path === '/' ? 'home-content' : 'max-w-7xl mx-auto'}>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           {/* Brand */}
           <div>
@@ -47,7 +47,7 @@ export default function Footer({ path = '' }: { path?: string }) {
             </nav>
           </div>
 
-          {/* About blurb snippet (desktop only; the homepage and /about carry the full bio) */}
+          {/* About blurb snippet (desktop only; the full bio is on /about) */}
           <div className="hidden md:block">
             <p className="text-xs text-[#C9A84C] tracking-[0.2em] uppercase mb-4">
               About

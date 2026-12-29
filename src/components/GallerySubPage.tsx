@@ -146,7 +146,7 @@ export default function GallerySubPage({
         ) : (
           <ScrollReveal>
             <div className="flex justify-center pt-8 pb-16">
-              <CTAButton href={inquiryHref(path)} label="Book a shoot" />
+              <CTAButton href={inquiryHref(path)} label="Contact Now" />
             </div>
           </ScrollReveal>
         )}

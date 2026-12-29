@@ -1,5 +1,5 @@
 // Share the order across both portfolio entrances, gallery links and inquiries.
-// Focal points are tuned for the two-column phone and four-column desktop layouts.
+// Home cards use a 4:3 crop. The photo index keeps its taller crop.
 export interface PhotoCategory {
   href: string
   label: string
@@ -11,6 +11,7 @@ export interface PhotoCategory {
   alt: string
   wide?: boolean
   position: string
+  homePosition?: string
 }
 
 export const categories: PhotoCategory[] = [
@@ -41,6 +42,7 @@ export const categories: PhotoCategory[] = [
     image: '/assets/music/concert-photography-new-jersey.jpg',
     alt: 'Guitarist in sunglasses performing on stage in New Jersey',
     position: 'center 40%',
+    homePosition: 'center 26%',
   },
   {
     href: '/photo/dogs',
