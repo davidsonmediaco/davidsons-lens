@@ -5,7 +5,9 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useReveal } from '@/components/useReveal'
 
-interface GalleryImage {
+export interface GalleryImage {
+  width: number
+  height: number
   src: string
   alt: string
   href?: string
@@ -70,17 +72,17 @@ function GalleryItem({
       }
       className={`relative overflow-hidden bg-[#1A1A1A] group ${masonry ? 'break-inside-avoid mb-3' : 'aspect-[4/3]'}`}
     >
+      {/* Reserve each photo’s actual shape so loading does not shift the pricing anchor. */}
       <Image
         src={img.src}
         alt={img.alt}
         fill={!masonry}
-        width={masonry ? 800 : undefined}
-        height={masonry ? 600 : undefined}
-        className={`${masonry ? 'w-full h-auto' : 'object-cover'} transition-all duration-500 group-hover:scale-105 group-hover:brightness-90`}
+        width={masonry ? img.width : undefined}
+        height={masonry ? img.height : undefined}
+        className={`${masonry ? 'w-full h-auto' : 'object-cover'} ${img.href ? 'motion-safe:transition-transform duration-500 motion-safe:group-hover:scale-105' : ''}`}
         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
         loading="lazy"
       />
-      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-500" />
     </div>
   )
 

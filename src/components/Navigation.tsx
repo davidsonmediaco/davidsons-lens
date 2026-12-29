@@ -1,151 +1,111 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef, type ReactNode } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { motion, AnimatePresence } from 'framer-motion'
+import { inquiryHref } from '@/lib/categories'
 
-export const navLinks = [
+const navLinks = [
   { href: '/photo', label: 'Photo' },
   { href: '/video', label: 'Video' },
   { href: '/creative-services', label: 'Creative Services' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/about', label: 'About' },
 ]
 
-export default function Navigation() {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const pathname = usePathname()
-  const isHome = pathname === '/'
+const focus = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C9A84C]'
 
-  // Hide the top header on the coming-soon page and on the homepage
-  // (the homepage renders its own compact <HomeHeader />)
-  const hideNav = pathname === '/coming-soon' || isHome
+export function HeaderBar({ home = false, children }: { home?: boolean; children: ReactNode }) {
+  const pathname = usePathname()
+  const [open, setOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
+  const bar = useRef<HTMLDivElement>(null)
+  const contact = inquiryHref(pathname)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  // Close menu on route change
-  useEffect(() => { setMenuOpen(false) }, [pathname])
-
-  if (hideNav) return null
+    if (!open) return
+    const onPointer = (e: PointerEvent) => {
+      if (!bar.current?.contains(e.target as Node)) setOpen(false)
+    }
+    document.addEventListener('pointerdown', onPointer)
+    return () => document.removeEventListener('pointerdown', onPointer)
+  }, [open])
 
   return (
-    <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          isHome
-            ? scrolled
-              ? 'bg-[#0D0D0D]/90 backdrop-blur-sm'
-              : 'bg-gradient-to-b from-black/60 to-transparent'
-            : 'bg-[#0D0D0D]/95 backdrop-blur-sm border-b border-white/5'
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-5 md:px-6 py-4 md:py-5 flex items-center justify-between">
-          {/* Logo — left */}
-          <Link
-            href="/"
-            className="font-display text-base md:text-2xl text-white tracking-[0.18em] md:tracking-widest uppercase hover:text-[#C9A84C] transition-colors duration-300"
-            style={{ fontFamily: 'var(--font-page-title)' }}
-          >
-            Davidsons Lens
-          </Link>
-
-          {/* Desktop nav — right */}
-          <nav className="hidden md:flex items-center gap-10">
-            {navLinks
-              .filter(l => l.href !== '/contact')
-              .map(({ href, label }) => (
-              <Link
-                key={href}
-                href={href}
-                className={`font-body text-sm tracking-[0.2em] uppercase transition-colors duration-300 ${
-                  pathname.startsWith(href)
-                    ? 'text-[#C9A84C]'
-                    : 'text-[#F5F5F5] hover:text-[#C9A84C]'
-                }`}
-                style={{ fontFamily: 'var(--font-body)' }}
-              >
-                {label}
-              </Link>
-            ))}
+    <div
+      ref={bar}
+      onBlur={e => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false)
+      }}
+      onKeyDown={e => {
+        if (open && e.key === 'Escape') {
+          setOpen(false)
+          menuButton.current?.focus()
+        }
+      }}
+      className={`relative flex items-center justify-between mx-auto gap-3 px-4 md:px-6 ${
+        home ? 'py-4 md:px-[3vw] md:py-6 short-landscape:py-4' : 'max-w-7xl h-[72px]'
+      }`}
+    >
+      {children}
+      <div className={`flex gap-2 items-center whitespace-nowrap lg:gap-8 xl:gap-10 ${home ? 'max-md:absolute max-md:right-0 max-md:pr-3 max-md:top-2.5' : ''}`}>
+        <button
+          ref={menuButton}
+          type="button"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+          aria-controls="site-menu"
+          onClick={() => setOpen(o => !o)}
+          className={`lg:hidden flex flex-col items-center justify-center gap-[5px] size-11 -mr-2 ${focus}`}
+        >
+          <span className={`w-6 h-px bg-current transition-transform ${open ? 'rotate-45 translate-y-[6px]' : ''}`} />
+          <span className={`w-6 h-px bg-current ${open ? 'invisible' : ''}`} />
+          <span className={`w-6 h-px bg-current transition-transform ${open ? '-rotate-45 -translate-y-[6px]' : ''}`} />
+        </button>
+        <nav
+          id="site-menu"
+          aria-label="Main"
+          className={`${open ? 'flex' : 'hidden'} lg:flex lg:items-center lg:gap-7 xl:gap-10 max-lg:absolute max-lg:right-0 max-lg:top-full max-lg:flex-col max-lg:bg-[#0D0D0D] max-lg:px-6 max-lg:py-3 max-lg:max-h-[70svh] max-lg:overflow-auto ${home ? 'max-md:mt-7' : ''}`}
+        >
+          {navLinks.map(({ href, label }) => (
             <Link
-              href="/contact"
-              className="border border-[#C9A84C] px-5 py-2.5 text-xs tracking-[0.2em] uppercase text-[#C9A84C] hover:bg-[#C9A84C] hover:text-[#0D0D0D] transition-all duration-300"
-              style={{ fontFamily: 'var(--font-body)' }}
+              key={href}
+              href={href}
+              onClick={() => setOpen(false)}
+              className={`py-4 text-xs tracking-[0.2em] uppercase hover:text-[#C9A84C] transition-colors duration-300 ${focus} ${
+                pathname.startsWith(href) ? 'text-[#C9A84C]' : 'text-[#F5F5F5]'
+              }`}
             >
-              Book a Shoot
+              {label}
             </Link>
-          </nav>
+          ))}
+        </nav>
+        <Link
+          href={pathname === '/contact' ? '#inquiry' : contact}
+          onClick={() => setOpen(false)}
+          className={`max-lg:order-first border border-[#C9A84C] px-3 sm:px-5 py-2.5 text-[11px] sm:text-xs tracking-[0.2em] uppercase text-[#C9A84C] bg-black/30 hover:bg-[#C9A84C] hover:text-[#0D0D0D] transition-colors duration-300 ${focus}`}
+        >
+          Book<span className="hidden sm:inline"> a Shoot</span>
+        </Link>
+      </div>
+    </div>
+  )
+}
 
-          {/* Book button + hamburger (mobile) */}
-          <div className="md:hidden flex items-center gap-3">
-            <Link
-              href="/contact"
-              className="border border-[#C9A84C] px-3.5 py-2 text-[11px] tracking-[0.18em] uppercase text-[#C9A84C]"
-              style={{ fontFamily: 'var(--font-body)' }}
-            >
-              Book
-            </Link>
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
-            className="md:hidden flex flex-col gap-[5px] p-2 z-50 relative"
-          >
-            <span
-              className={`block w-6 h-px bg-[#F5F5F5] transition-all duration-300 ${
-                menuOpen ? 'rotate-45 translate-y-[6px]' : ''
-              }`}
-            />
-            <span
-              className={`block w-6 h-px bg-[#F5F5F5] transition-all duration-300 ${
-                menuOpen ? 'opacity-0' : ''
-              }`}
-            />
-            <span
-              className={`block w-6 h-px bg-[#F5F5F5] transition-all duration-300 ${
-                menuOpen ? '-rotate-45 -translate-y-[6px]' : ''
-              }`}
-            />
-          </button>
-          </div>
-        </div>
-      </header>
+export default function Navigation() {
+  const pathname = usePathname()
+  if (pathname === '/coming-soon' || pathname === '/') return null
 
-      {/* Mobile full-screen overlay */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-[#0D0D0D] flex flex-col items-center justify-center"
-          >
-            <nav className="flex flex-col items-center gap-10">
-              {navLinks.map(({ href, label }, i) => (
-                <motion.div
-                  key={href}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.08, duration: 0.4 }}
-                >
-                  <Link
-                    href={href}
-                    className="font-display text-4xl text-white hover:text-[#C9A84C] transition-colors duration-300 tracking-wide"
-                    style={{ fontFamily: 'var(--font-display)' }}
-                  >
-                    {label}
-                  </Link>
-                </motion.div>
-              ))}
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+  return (
+    <header className="fixed top-0 inset-x-0 z-50 bg-[#0D0D0D]/95 backdrop-blur-sm border-b border-white/5">
+      <HeaderBar key={pathname}>
+        <Link
+          href="/"
+          className={`text-base md:text-2xl text-white tracking-[0.12em] uppercase hover:text-[#C9A84C] transition-colors duration-300 ${focus}`}
+          style={{ fontFamily: 'var(--font-page-title)' }}
+        >
+          Davidsons Lens
+        </Link>
+      </HeaderBar>
+    </header>
   )
 }

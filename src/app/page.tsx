@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { businessJsonLd, jsonLdHtml, pageMetadata } from '@/lib/seo'
 import HomeHeader from '@/components/HomeHeader'
 import HeroGallery from '@/components/HeroGallery'
+import { categories } from '@/lib/categories'
 import SelectedWork from '@/components/SelectedWork'
 import Link from 'next/link'
 import CTAButton from '@/components/CTAButton'
@@ -16,45 +17,6 @@ export const metadata: Metadata = pageMetadata({
     'Photography and video production in Bernardsville, NJ for small businesses, brands, people and their dogs, plus social media management. Northern New Jersey.',
 })
 
-// Homepage hero rotation — the brand's strongest work, in hierarchy order.
-// `position` tunes the object-cover focal point. The hero box is tall on phones
-// (~2:3, so the horizontal value matters) and wide on desktop (~2.2:1, so the
-// vertical value matters); check both when changing a photo. Default is center.
-// The portfolio below the hero is edited in src/lib/selected-work.ts.
-const heroImages: { src: string; alt: string; position?: string }[] = [
-  {
-    src: '/assets/portraits/water-portrait-bernardsville-nj.jpg',
-    alt: 'Cinematic waterside portrait photography — Davidsons Lens, Bernardsville NJ',
-    position: 'center 30%',
-  },
-  {
-    src: '/assets/dogs/brindle-french-bulldog-walking-toward-camera-nj.jpg',
-    alt: 'Brindle French bulldog walking toward the camera with its tongue out — dog photography, Davidsons Lens, New Jersey',
-    position: '55% 35%',
-  },
-  {
-    src: '/assets/music/chris-hajian-session-grand-piano-the-bunker-studio-brooklyn.jpg',
-    alt: 'Two men working together at a grand piano during a session for jazz composer Chris Hajian at The Bunker Studio, Brooklyn — Davidsons Lens',
-    position: '60% 22%',
-  },
-  {
-    src: '/assets/business/sobol-acai-bowls-spread-nj.jpg',
-    alt: 'Overhead spread of SoBol acai bowls topped with fruit and coconut — food and brand photography, Davidsons Lens, New Jersey',
-    position: 'center 40%',
-  },
-]
-
-// "What I do" section: what the business does and where, in plain visible text, with links to
-// every service page. Order follows the owner's sales priorities (2026-12-06): small business &
-// brand, then portraits & dogs, then video, then social media. Music stays a specialty link.
-// Business is described broadly as small business & brand, never food-only. No prices here.
-const photoSpecialties: { href: string; label: string }[] = [
-  { href: '/photo/business', label: 'Small business & brand' },
-  { href: '/photo/portraits', label: 'Portraits' },
-  { href: '/photo/dogs', label: 'Dogs' },
-  { href: '/photo/music', label: 'Music' },
-]
-
 const offerings: {
   id: string
   href: string
@@ -67,7 +29,7 @@ const offerings: {
     href: '/photo',
     title: 'Photography',
     text: 'Photos of your products, your space and the people behind your business. Portraits and family sessions, personality-led dog portraits, and live and studio photos for musicians.',
-    links: photoSpecialties,
+    links: categories,
   },
   {
     id: 'offer-video',
@@ -100,19 +62,10 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(businessJsonLd)} />
       {/* Interior pages get <main> from PageTransition; the homepage sets its own (footer stays outside). */}
       <main>
-      {/* Opening: one "header section" — the photograph fills the whole block, with the
-          compact header (which includes the positioning line) on top of it (a black fade over the top half of the photo,
-          strong enough that the gold header text stays readable on bright photos; 15% was tried and was not). The block is about 76-80% of the visible screen
-          (svh = with mobile browser bars showing) and has rounded BOTTOM corners
-          (owner-requested exception to the sharp-corner rule). The Selected Work bar
-          tucks underneath it, so this block must stay above it (z-10). */}
-      <div className="relative z-10 flex flex-col min-h-[76svh] md:min-h-[80svh] overflow-hidden rounded-b-[28px] md:rounded-b-[48px] bg-[#0D0D0D]">
-        <HeroGallery
-          images={heroImages}
-          interval={8000}
-          overlayClassName="bg-gradient-to-b from-black/80 via-black/60 via-[18%] to-black/0 to-50%"
-        />
+      {/* All four photo galleries are direct links in the initial HTML. */}
+      <div className="relative z-10 overflow-hidden rounded-b-[28px] md:rounded-b-[48px] bg-[#0D0D0D]">
         <HomeHeader />
+        <HeroGallery />
       </div>
       <SelectedWork />
 
@@ -197,8 +150,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Closing contact invitation (the other inquiry button ends the services section; the hero
-          keeps only the nav's Contact link). */}
+      {/* Closing contact invitation */}
       <SectionRule />
       <section aria-labelledby="contact-invite-heading" className="bg-[#0D0D0D]">
         <div className="max-w-2xl mx-auto px-6 pt-12 md:pt-16 pb-20 md:pb-28 text-center">

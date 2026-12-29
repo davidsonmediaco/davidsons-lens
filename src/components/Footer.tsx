@@ -1,7 +1,8 @@
 import Link from 'next/link'
+import { inquiryHref } from '@/lib/categories'
 import SocialLinks from '@/components/SocialLinks'
 
-export default function Footer() {
+export default function Footer({ path = '' }: { path?: string }) {
   return (
     <footer className="bg-[#0D0D0D] border-t border-white/5 py-12 px-6">
       <div className="max-w-7xl mx-auto">
@@ -33,7 +34,7 @@ export default function Footer() {
                 ['/video', 'Video'],
                 ['/creative-services', 'Creative Services'],
                 ['/about', 'About'],
-                ['/contact', 'Contact'],
+                [inquiryHref(path), 'Contact'],
               ].map(([href, label]) => (
                 <Link
                   key={href}

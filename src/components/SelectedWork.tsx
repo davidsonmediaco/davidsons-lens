@@ -1,19 +1,13 @@
 import type { CSSProperties } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import GalleryLinks from '@/components/GalleryLinks'
 import { selectedWork, type WorkPhoto, type WorkRow } from '@/lib/selected-work'
 
 // Homepage portfolio: a curated, mixed sequence of photographs shown directly —
 // no overlays, captions or hover effects. Each row is a "justified" row: every
 // photo gets a flex-grow equal to its aspect ratio, so all photos in a row share
 // one height and keep their natural shape (no cropping). Pure CSS, no client JS.
-
-const galleries = [
-  ['/photo/portraits', 'Portraits'],
-  ['/photo/music', 'Music'],
-  ['/photo/dogs', 'Dogs'],
-  ['/photo/business', 'Business'],
-] as const
 
 const MAX_WIDTH = 1400 // px — matches max-w-[1400px] below
 
@@ -36,7 +30,11 @@ function Photo({
   sizes: string
 }) {
   return (
-    <div className={`min-w-0 ${className}`} style={{ '--ar': ratio(photo) } as CSSProperties}>
+    <Link
+      href={photo.gallery}
+      className={`block min-w-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A84C] ${className}`}
+      style={{ '--ar': ratio(photo) } as CSSProperties}
+    >
       <Image
         src={photo.src}
         alt={photo.alt}
@@ -45,7 +43,7 @@ function Photo({
         sizes={sizes}
         className="block w-full h-auto"
       />
-    </div>
+    </Link>
   )
 }
 
@@ -108,31 +106,18 @@ export default function SelectedWork() {
           corners, so the two read as layered sheets; the matching top padding keeps the
           content clear of the overlap. */}
       <div className="-mt-7 md:-mt-12 pt-7 md:pt-12 pb-8 md:pb-14 bg-[#1A1A1A] rounded-b-[28px] md:rounded-b-[48px]">
-        <div className="max-w-[1400px] mx-auto px-4 md:px-8 pt-5 md:pt-7 pb-4 md:pb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div className="max-w-[1400px] mx-auto px-4 md:px-8 pt-5 md:pt-7 pb-4 md:pb-6 flex flex-wrap gap-x-5 gap-y-2 items-center">
           <h2
             id="selected-work-heading"
-            className="text-2xl md:text-3xl text-white"
+            className="text-3xl md:text-4xl text-white"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             Selected Work
           </h2>
-          <nav aria-label="Photo galleries">
-            <ul
-              className="flex flex-wrap justify-between md:justify-start gap-x-4 md:gap-x-10 gap-y-2"
-              style={{ fontFamily: 'var(--font-body)' }}
-            >
-              {galleries.map(([href, label]) => (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    className="inline-block py-1 text-[11px] md:text-xs tracking-[0.18em] md:tracking-[0.2em] uppercase text-[#F5F5F5] underline decoration-[#C9A84C]/50 underline-offset-[6px] hover:text-[#C9A84C] hover:decoration-[#C9A84C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C9A84C] transition-colors duration-300"
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <div className="w-12 h-px bg-[#C9A84C]" />
+          <p className="w-full sm:w-auto text-sm md:text-base text-[#F5F5F5]">
+            Select a photo to open its gallery.
+          </p>
         </div>
 
         <div className="max-w-[1400px] mx-auto px-4 md:px-8">
@@ -141,6 +126,9 @@ export default function SelectedWork() {
               <Row key={row.photos.map(p => p.src).join('|')} row={row} />
             ))}
           </div>
+        </div>
+        <div className="mt-6 md:mt-10">
+          <GalleryLinks />
         </div>
       </div>
     </section>

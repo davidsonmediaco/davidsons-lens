@@ -3,6 +3,7 @@ import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import GallerySubPage from '@/components/GallerySubPage'
 import ServiceDetails from '@/components/ServiceDetails'
+import { inquiryHref } from '@/lib/categories'
 import { textLink } from '@/lib/text-link'
 
 // Cover chosen by the owner (2026-12-06). Tall photo in a wide band: `position` keeps the
@@ -21,18 +22,18 @@ export const metadata: Metadata = pageMetadata({
   image: heroImage,
 })
 
-const images: { src: string; alt: string }[] = [
-  { src: '/assets/business/sobol-acai-bowls-spread-nj.jpg', alt: 'SoBol acai bowls spread — food and brand photography in New Jersey — Davidsons Lens' },
-  { src: '/assets/business/sobol-blue-acai-bowl-nj.jpg', alt: 'SoBol blue majik acai bowl product photography in New Jersey — Davidsons Lens' },
-  { src: '/assets/business/sobol-acai-bowl-dragonfruit-patio-nj.jpg', alt: 'SoBol dragonfruit acai bowl product photography in New Jersey — Davidsons Lens' },
-  { src: '/assets/business/san-remo-coffee-bar-wide-nj.jpg', alt: 'Coffee bar interior brand photography in New Jersey — Davidsons Lens' },
-  { src: '/assets/business/barrister-coffee-house-brand-photography-basking-ridge-nj.jpg', alt: 'Barrister Coffee House brand photography in Basking Ridge, NJ — Davidsons Lens' },
-  { src: '/assets/business/barrister-coffee-roasting-nj.jpg', alt: 'Coffee roasting process — small business photography NJ — Davidsons Lens' },
-  { src: '/assets/business/san-remo-espresso-machine-nj.jpg', alt: 'San Remo espresso machine at a New Jersey coffee house — Davidsons Lens' },
-  { src: '/assets/business/rose-decorated-heart-cookies-nj.jpg', alt: 'Heart-shaped sugar cookie with a piped coral rose and gold flecks, beside two rose cookies — small business food photography NJ — Davidsons Lens' },
-  { src: '/assets/business/patriotic-star-decorated-cookies-nj.jpg', alt: 'Red, white and blue decorated cookies with a sprinkled blue star and web-patterned rounds — small business food photography NJ — Davidsons Lens' },
-  { src: '/assets/business/baker-decorating-baseball-cookies-overhead-nj.jpg', alt: 'Overhead view of a baker piping red stitches on baseball-themed cookies — small business food photography NJ — Davidsons Lens' },
-  { src: '/assets/business/cookie-decorator-piping-baseball-stitches-nj.jpg', alt: 'Hands piping red baseball stitches onto an iced cookie on a turntable — small business food photography NJ — Davidsons Lens' },
+const images = [
+  { src: '/assets/business/sobol-acai-bowls-spread-nj.jpg', width: 1600, height: 2400, alt: 'SoBol acai bowls spread — food and brand photography in New Jersey — Davidsons Lens' },
+  { src: '/assets/business/sobol-blue-acai-bowl-nj.jpg', width: 1600, height: 2400, alt: 'SoBol blue majik acai bowl product photography in New Jersey — Davidsons Lens' },
+  { src: '/assets/business/sobol-acai-bowl-dragonfruit-patio-nj.jpg', width: 1600, height: 2400, alt: 'SoBol dragonfruit acai bowl product photography in New Jersey — Davidsons Lens' },
+  { src: '/assets/business/san-remo-coffee-bar-wide-nj.jpg', width: 2400, height: 1600, alt: 'Coffee bar interior brand photography in New Jersey — Davidsons Lens' },
+  { src: '/assets/business/barrister-coffee-house-brand-photography-basking-ridge-nj.jpg', width: 2400, height: 1600, alt: 'Barrister Coffee House brand photography in Basking Ridge, NJ — Davidsons Lens' },
+  { src: '/assets/business/barrister-coffee-roasting-nj.jpg', width: 2400, height: 1385, alt: 'Coffee roasting process — small business photography NJ — Davidsons Lens' },
+  { src: '/assets/business/san-remo-espresso-machine-nj.jpg', width: 2400, height: 1600, alt: 'San Remo espresso machine at a New Jersey coffee house — Davidsons Lens' },
+  { src: '/assets/business/rose-decorated-heart-cookies-nj.jpg', width: 1600, height: 2400, alt: 'Heart-shaped sugar cookie with a piped coral rose and gold flecks, beside two rose cookies — small business food photography NJ — Davidsons Lens' },
+  { src: '/assets/business/patriotic-star-decorated-cookies-nj.jpg', width: 1600, height: 2400, alt: 'Red, white and blue decorated cookies with a sprinkled blue star and web-patterned rounds — small business food photography NJ — Davidsons Lens' },
+  { src: '/assets/business/baker-decorating-baseball-cookies-overhead-nj.jpg', width: 1600, height: 2400, alt: 'Overhead view of a baker piping red stitches on baseball-themed cookies — small business food photography NJ — Davidsons Lens' },
+  { src: '/assets/business/cookie-decorator-piping-baseball-stitches-nj.jpg', width: 1569, height: 2400, alt: 'Hands piping red baseball stitches onto an iced cookie on a turntable — small business food photography NJ — Davidsons Lens' },
 ]
 
 // Booking details. Every fact here is owner-supplied (2026-12-06): starting prices shown on purpose
@@ -103,7 +104,7 @@ const businessDetails = (
         a: 'I suggest two to three times a day. It keeps you in front of your customers, keeps you moving through the algorithms, and keeps eyes on your brand.',
       },
     ]}
-    cta={{ label: 'Book a free call', href: '/contact' }}
+    cta={{ label: 'Book a free call', href: inquiryHref('/photo/business') }}
   />
 )
 

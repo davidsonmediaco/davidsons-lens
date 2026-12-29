@@ -1,8 +1,5 @@
-// Portfolio categories for the /photo index cards.
-// Order is owner-specified (2026-11-11): Portraits, Music, Business, Dogs.
-// `position` tunes the object-cover focal point so the subject survives both
-// the wide desktop crop and the tall mobile crop.
-
+// Share the order across both portfolio entrances, gallery links and inquiries.
+// Focal points are tuned for the two-column phone and four-column desktop layouts.
 export interface PhotoCategory {
   href: string
   label: string
@@ -12,6 +9,7 @@ export interface PhotoCategory {
   description: string
   image: string
   alt: string
+  wide?: boolean
   position: string
 }
 
@@ -23,16 +21,8 @@ export const categories: PhotoCategory[] = [
     description: 'Headshots and personal portraits.',
     image: '/assets/portraits/water-portrait-bernardsville-nj.jpg',
     alt: 'Cinematic waterside portrait — Davidsons Lens, Bernardsville NJ',
-    position: 'center 35%',
-  },
-  {
-    href: '/photo/music',
-    label: 'Music',
-    audience: 'For bands and artists.',
-    description: 'Live, studio, and press.',
-    image: '/assets/music/cinematic-live-music-photography-nj.jpg',
-    alt: 'Cinematic live music photography — Davidsons Lens, New Jersey',
-    position: '30% center',
+    wide: true,
+    position: '49% 35%',
   },
   {
     href: '/photo/business',
@@ -44,12 +34,27 @@ export const categories: PhotoCategory[] = [
     position: 'center',
   },
   {
+    href: '/photo/music',
+    label: 'Music',
+    audience: 'For bands and artists.',
+    description: 'Live, studio, and press.',
+    image: '/assets/music/concert-photography-new-jersey.jpg',
+    alt: 'Guitarist in sunglasses performing on stage in New Jersey',
+    position: 'center 40%',
+  },
+  {
     href: '/photo/dogs',
     label: 'Dogs',
     audience: 'For dog owners.',
     description: 'Personality-led portraits.',
-    image: '/assets/dogs/happy-yellow-lab-portrait-nj.jpg',
-    alt: 'Happy yellow Labrador portrait — dog photography, Davidsons Lens, New Jersey',
+    image: '/assets/dogs/curly-coated-doodle-patio-portrait-nj.jpg',
+    alt: 'Smiling red doodle outdoors in New Jersey',
     position: 'center 40%',
   },
 ]
+
+// Only known galleries can preselect a service. General inquiries stay open.
+export function inquiryHref(path: string) {
+  const gallery = categories.find(c => c.href === path)
+  return gallery ? `/contact?service=${gallery.label.toLowerCase()}` : '/contact'
+}

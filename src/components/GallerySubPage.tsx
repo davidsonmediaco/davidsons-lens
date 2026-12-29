@@ -2,12 +2,13 @@ import type { ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import Footer from '@/components/Footer'
-import GalleryGrid from '@/components/GalleryGrid'
+import GalleryGrid, { type GalleryImage } from '@/components/GalleryGrid'
 import CTAButton from '@/components/CTAButton'
 import ScrollReveal from '@/components/ScrollReveal'
 import PageTransition from '@/components/PageTransition'
 import PageTitle from '@/components/PageTitle'
-import { categories } from '@/lib/categories'
+import GalleryLinks from '@/components/GalleryLinks'
+import { categories, inquiryHref } from '@/lib/categories'
 import { textLink } from '@/lib/text-link'
 
 const SITE = 'https://davidsonslens.com'
@@ -26,7 +27,7 @@ interface GallerySubPageProps {
   heroImage?: { src: string; alt: string; position?: string }
   description: string
   aboutBlurb: string
-  images: { src: string; alt: string }[]
+  images: GalleryImage[]
   /** Optional booking details (offers, steps, questions) shown after the gallery. When set, it
    *  brings its own inquiry button, so the generic one is not shown. */
   details?: ReactNode
@@ -45,7 +46,7 @@ export default function GallerySubPage({
 }: GallerySubPageProps) {
   const otherGalleries = categories.filter(c => c.href !== path)
 
-  // Breadcrumb trail for search engines; it mirrors the visible trail below the hero.
+  // Breadcrumb trail for search engines; it mirrors the visible trail on the hero.
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -65,62 +66,70 @@ export default function GallerySubPage({
         }}
       />
 
-      {/* Hero image */}
-      <div className="relative w-full h-[55vh] md:h-[70vh] mt-[72px]">
-        {heroImage ? (
+      <div className="relative isolate flex items-end min-h-[38svh] md:min-h-[46svh] mt-[72px] bg-[#1A1A1A]">
+        {heroImage && (
           <Image
             src={heroImage.src}
             alt={heroImage.alt}
             fill
             priority
             className="object-cover"
-            style={heroImage.position ? { objectPosition: heroImage.position } : undefined}
+            style={{ objectPosition: heroImage.position }}
             sizes="100vw"
           />
-        ) : (
-          <div className="w-full h-full bg-gradient-to-b from-[#1A1A1A] to-[#0D0D0D]" />
         )}
-        <div className="absolute inset-0 bg-black/40" />
-        <div className="absolute inset-0 flex items-end pb-12 px-6 md:px-16">
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/5" />
+        <div className="relative w-full max-w-7xl mx-auto px-5 md:px-6 py-7 md:py-10">
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-4 md:mb-6 text-[11px] md:text-xs tracking-[0.2em] uppercase"
+            style={{ fontFamily: 'var(--font-body)' }}
+          >
+            <ol className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <li>
+                <Link href="/" className={`inline-block py-2 -my-2 text-[#F5F5F5] ${textLink}`}>
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden="true" className="text-[#F5F5F5]">
+                /
+              </li>
+              <li>
+                <Link href="/photo" className={`inline-block py-2 -my-2 text-[#F5F5F5] ${textLink}`}>
+                  Photo
+                </Link>
+              </li>
+              <li aria-hidden="true" className="text-[#F5F5F5]">
+                /
+              </li>
+              <li aria-current="page" className="text-[#F5F5F5]">
+                {category}
+              </li>
+            </ol>
+          </nav>
           <PageTitle
-            className="text-4xl sm:text-5xl md:text-7xl tracking-wide"
+            className="text-4xl sm:text-5xl lg:text-6xl tracking-wide text-balance"
             title={heading}
             subtitle={subheading}
           />
+          {details && (
+            <a href="#pricing" className={`inline-block mt-5 text-sm text-[#F5F5F5] ${textLink}`}>
+              View packages and pricing
+            </a>
+          )}
         </div>
       </div>
 
       <div className="bg-[#0D0D0D]">
-        {/* Breadcrumb + description */}
+        <div className="py-2 md:py-4">
+          <GalleryLinks current={path} />
+        </div>
+        <div className="px-3 md:px-8">
+          <GalleryGrid images={images} masonry />
+        </div>
+
         <ScrollReveal>
-          <div className="max-w-3xl mx-auto px-6 py-16 md:py-20">
-            <nav
-              aria-label="Breadcrumb"
-              className="mb-8 text-xs tracking-[0.2em] uppercase"
-              style={{ fontFamily: 'var(--font-body)' }}
-            >
-              <ol className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <li>
-                  <Link href="/" className={`inline-block py-2 -my-2 text-[#F5F5F5] ${textLink}`}>
-                    Home
-                  </Link>
-                </li>
-                <li aria-hidden="true" className="text-[#A0A0A0]">
-                  /
-                </li>
-                <li>
-                  <Link href="/photo" className={`inline-block py-2 -my-2 text-[#F5F5F5] ${textLink}`}>
-                    Photo
-                  </Link>
-                </li>
-                <li aria-hidden="true" className="text-[#A0A0A0]">
-                  /
-                </li>
-                <li aria-current="page" className="text-[#A0A0A0]">
-                  {category}
-                </li>
-              </ol>
-            </nav>
+          <div className="max-w-3xl mx-auto px-6 pt-12 md:pt-16">
             <div className="w-12 h-px bg-[#C9A84C] mb-8" />
             <p
               className="text-[#F5F5F5] text-lg md:text-xl leading-relaxed whitespace-pre-line"
@@ -131,18 +140,13 @@ export default function GallerySubPage({
           </div>
         </ScrollReveal>
 
-        {/* Gallery */}
-        <ScrollReveal delay={0.1}>
-          <div className="px-4 md:px-8 pb-16">
-            <GalleryGrid images={images} masonry />
-          </div>
-        </ScrollReveal>
-
-        {/* Booking details (with their own inquiry button), or the generic CTA */}
-        {details ?? (
-          <ScrollReveal delay={0.2}>
-            <div className="flex justify-center py-16">
-              <CTAButton />
+        {/* Booking details (with their own inquiry button), or the gallery inquiry */}
+        {details ? (
+          <div id="pricing" className="mt-12 scroll-mt-[72px]">{details}</div>
+        ) : (
+          <ScrollReveal>
+            <div className="flex justify-center pt-8 pb-16">
+              <CTAButton href={inquiryHref(path)} label="Book a shoot" />
             </div>
           </ScrollReveal>
         )}
@@ -182,7 +186,7 @@ export default function GallerySubPage({
           </div>
         </ScrollReveal>
 
-        <Footer />
+        <Footer path={path} />
       </div>
     </PageTransition>
   )

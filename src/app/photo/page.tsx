@@ -1,12 +1,10 @@
 import type { Metadata } from 'next'
 import { pageMetadata } from '@/lib/seo'
 import PageTitle from '@/components/PageTitle'
-import Link from 'next/link'
-import Image from 'next/image'
+import HeroGallery from '@/components/HeroGallery'
 import Footer from '@/components/Footer'
 import ScrollReveal from '@/components/ScrollReveal'
 import PageTransition from '@/components/PageTransition'
-import { categories } from '@/lib/categories'
 
 export const metadata: Metadata = pageMetadata({
   path: '/photo',
@@ -21,68 +19,19 @@ export default function PhotoPage() {
       <div className="pt-[72px] bg-[#0D0D0D] min-h-screen">
         {/* Header */}
         <ScrollReveal>
-          <div className="max-w-7xl mx-auto px-6 pt-16 pb-10">
+          <div className="max-w-7xl mx-auto px-4 md:px-6 pt-6 md:pt-10 pb-6 md:pb-8">
             <PageTitle
               className="text-4xl sm:text-5xl md:text-7xl mb-4"
               title="Photography"
               subtitle="in Bernardsville, NJ"
             />
-            <div className="w-12 h-px bg-[#C9A84C] mb-8" />
-            <p
-              className="text-[#F5F5F5] text-lg max-w-xl"
-              style={{ fontFamily: 'var(--font-body)' }}
-            >
-              Photography across northern New Jersey. Choose what you need.
-            </p>
+            <div className="w-12 h-px bg-[#C9A84C]" />
           </div>
         </ScrollReveal>
 
-        {/* Category image tiles */}
-        <ScrollReveal delay={0.1}>
-          <div className="max-w-7xl mx-auto px-6 pb-24">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {categories.map(({ href, label, audience, description, image, position }, i) => (
-                <Link
-                  key={href}
-                  href={href}
-                  className="group relative aspect-[4/5] overflow-hidden bg-[#1A1A1A]"
-                >
-                  <Image
-                    src={image}
-                    alt={`${label} photography — Davidsons Lens`}
-                    fill
-                    priority={i < 3}
-                    className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
-                    style={{ objectPosition: position }}
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  />
-                  {/* Gradient for legibility + subtle darken-on-hover */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10 transition-opacity duration-500 group-hover:from-black/90" />
-                  {/* Label block */}
-                  <div className="absolute inset-x-0 bottom-0 p-6">
-                    <h2
-                      className="text-2xl md:text-3xl text-white transition-colors duration-300 group-hover:text-[#C9A84C]"
-                      style={{ fontFamily: 'var(--font-display)' }}
-                    >
-                      {label}
-                    </h2>
-                    {/* Two short lines: who it's for, then what's offered. */}
-                    <p
-                      className="text-sm leading-snug text-[#F5F5F5] mt-2"
-                      style={{ fontFamily: 'var(--font-body)' }}
-                    >
-                      <span className="block">{audience}</span>
-                      <span className="block">{description}</span>
-                    </p>
-                    <span className="inline-block mt-3 text-xs tracking-[0.2em] uppercase text-[#C9A84C] opacity-0 -translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
-                      View Gallery →
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </ScrollReveal>
+        <div className="max-w-7xl mx-auto px-4 md:px-6 pb-16">
+          <HeroGallery showDetails />
+        </div>
 
         <Footer />
       </div>

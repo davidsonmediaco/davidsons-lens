@@ -16,10 +16,11 @@
 //     node -e "require('sharp')('public/assets/dogs/FILE.jpg').metadata().then(m=>console.log(m.width,m.height))"
 // - Every row fills the full width. Do NOT use `size: 'wide'` / `align` (they leave empty
 //   space beside the photo, which the owner does not want); a single photo is full width.
-// - Keep the hero photos (see src/app/page.tsx) out of this list so the section
+// - Keep the hero photos (see src/lib/categories.ts) out of this list so the section
 //   doesn't repeat an image the visitor has just seen.
 
 export interface WorkPhoto {
+  gallery: string
   src: string
   alt: string
   width: number
@@ -37,18 +38,21 @@ export const selectedWork: WorkRow[] = [
   {
     photos: [
       {
+        gallery: '/photo/dogs',
         src: '/assets/dogs/brindle-dog-amber-background-portrait-nj.jpg',
         alt: 'Brindle dog with a white chest sitting against a warm amber background — dog photography, New Jersey',
         width: 1600,
         height: 2400,
       },
       {
+        gallery: '/photo/portraits',
         src: '/assets/portraits/woman-eyes-close-up-portrait-nj.jpg',
         alt: 'Extreme close-up of a woman’s eyes framed between her hands — portrait photography, New Jersey',
         width: 1600,
         height: 2400,
       },
       {
+        gallery: '/photo/dogs',
         src: '/assets/dogs/pet-photography-puppy-bond-nj.jpg',
         alt: 'Owner nose-to-nose with a yellow Labrador puppy — dog photography, New Jersey',
         width: 1600,
@@ -62,6 +66,7 @@ export const selectedWork: WorkRow[] = [
   {
     photos: [
       {
+        gallery: '/photo/portraits',
         src: '/assets/portraits/man-white-beard-flat-cap-motorcycle-field-portrait-nj.jpg',
         alt: 'Man with a long white beard, flat cap and plaid vest beside a blue motorcycle in an open field — portrait photography, New Jersey',
         width: 2400,
@@ -74,18 +79,21 @@ export const selectedWork: WorkRow[] = [
   {
     photos: [
       {
+        gallery: '/photo/portraits',
         src: '/assets/portraits/man-lifting-smiling-boy-autumn-park-family-portrait-nj.jpg',
         alt: 'Smiling man lifting a laughing young boy in a sunlit autumn park — family portrait photography, New Jersey',
         width: 1600,
         height: 2400,
       },
       {
+        gallery: '/photo/music',
         src: '/assets/music/chris-hajian-session-drummer-laughing-the-bunker-studio-brooklyn.jpg',
         alt: 'Black-and-white photo of a drummer laughing behind a fully miked drum kit during a session for jazz composer Chris Hajian at The Bunker Studio, Brooklyn',
         width: 1600,
         height: 2400,
       },
       {
+        gallery: '/photo/dogs',
         src: '/assets/dogs/labradors-running-beach-nj.jpg',
         alt: 'Two yellow Labradors running toward the camera on the sand — dog photography, New Jersey',
         width: 1600,
@@ -98,12 +106,14 @@ export const selectedWork: WorkRow[] = [
   {
     photos: [
       {
+        gallery: '/photo/business',
         src: '/assets/business/barrister-coffee-house-brand-photography-basking-ridge-nj.jpg',
         alt: 'Barista in a Barrister Coffee House hoodie, seen from behind, working at the espresso machine — small business photography, Basking Ridge NJ',
         width: 2400,
         height: 1600,
       },
       {
+        gallery: '/photo/portraits',
         src: '/assets/portraits/family-of-five-beneath-tree-autumn-park-portrait-nj.jpg',
         alt: 'Family of five gathered beneath a large tree in an autumn park, one boy perched in its branches — family portrait photography, New Jersey',
         width: 2400,
