@@ -5,7 +5,6 @@ import HeroGallery from '@/components/HeroGallery'
 import Link from 'next/link'
 import CTAButton from '@/components/CTAButton'
 import Footer from '@/components/Footer'
-import { textLink } from '@/lib/text-link'
 
 export const metadata: Metadata = pageMetadata({
   path: '/',
@@ -19,24 +18,28 @@ const offerings: {
   id: string
   href: string
   title: string
+  action: string
   text: string
 }[] = [
   {
     id: 'offer-photo',
     href: '/photo',
     title: 'Photography',
+    action: 'View galleries',
     text: 'Photos of your products, your space and the people behind your business. Portraits and family sessions, personality-led dog portraits, and live and studio photos for musicians.',
   },
   {
     id: 'offer-video',
     href: '/video',
-    title: 'Video production',
+    title: 'Videography',
+    action: 'Watch video',
     text: 'Short-form social video, branding and UGC content for businesses, and music videos for artists.',
   },
   {
     id: 'offer-social',
     href: '/creative-services',
-    title: 'Social media management',
+    title: 'Social Media Management',
+    action: 'View services',
     text: 'Consistent posting, content creation and strategy, built around what your business needs. Or book a one-hour consulting session and run it yourself.',
   },
 ]
@@ -52,33 +55,54 @@ export default function HomePage() {
         <HeroGallery />
 
         <section aria-labelledby="services-heading" className="@container py-12 md:py-16">
-          <div className="grid gap-5 md:grid-cols-2 md:gap-8">
+          <div className="mx-auto max-w-3xl text-center">
             <h2
               id="services-heading"
-              className="text-3xl md:text-4xl leading-tight text-balance text-white"
+              className="text-[clamp(1.375rem,8cqw,2.25rem)] leading-tight text-balance text-white"
               style={{ fontFamily: 'var(--font-display)' }}
             >
               Photo, video and social media for northern New Jersey
             </h2>
-            <p className="text-base md:text-lg leading-relaxed text-[#F5F5F5]">
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-pretty text-[#F5F5F5]">
               Davidsons Lens is a photography and video business in Bernardsville, NJ. I help small
               businesses and brands look as good online as they are in person, and I photograph
               people, families and their dogs. I work across Somerset County, Morris County and the
-              rest of northern New Jersey.
+              rest of <span className="inline-block">northern New Jersey.</span>
             </p>
           </div>
-          <div className="mt-10 md:mt-12 grid gap-8 md:grid-cols-3 border-t border-white/15 pt-8 md:pt-10">
-            {offerings.map(({ id, href, title, text }) => (
-              <div key={id}>
+          <div className="mt-8 @2xl:mt-10 grid grid-cols-1 @2xl:grid-cols-3 gap-3 @2xl:gap-x-4">
+            {offerings.map(({ id, href, title, text, action }) => (
+              <Link
+                key={id}
+                href={href}
+                aria-labelledby={`${id} ${id}-action`}
+                className="group grid gap-3 @2xl:row-span-3 @2xl:grid-rows-subgrid border border-white/25 bg-bg-card p-5 @2xl:p-[2.25cqw] transition-colors duration-300 hover:border-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+              >
                 <h3
                   id={id}
-                  className="text-2xl md:text-[clamp(1.25rem,2.8cqw,1.875rem)] leading-snug text-white"
+                  className="text-[clamp(1.375rem,7.2cqw,1.75rem)] @2xl:text-[clamp(1.125rem,2.5cqw,1.75rem)] leading-tight text-white"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
-                  <Link href={href} className={textLink}>{title}</Link>
+                  {title}
                 </h3>
-                <p className="mt-3 text-base leading-relaxed text-[#F5F5F5]">{text}</p>
-              </div>
+                <p className="text-base leading-normal text-pretty text-[#F5F5F5]">{text}</p>
+                <span
+                  id={`${id}-action`}
+                  className="mt-2 flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-gold group-hover:text-gold-light"
+                >
+                  {action}
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 32 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    className="w-5 motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
+                  >
+                    <path d="M1 12h29M19 1l11 11-11 11" />
+                  </svg>
+                </span>
+              </Link>
             ))}
           </div>
           <div className="mt-10 md:mt-12 text-center">
