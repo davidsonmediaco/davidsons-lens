@@ -2,13 +2,13 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { categories } from '@/lib/categories'
 
-// The water portrait needs a larger source because it fills its tile by height.
+// The 3:2 portrait fills each tile by height, so allow for the cropped sides.
 function tileSizes(wide: boolean, showDetails: boolean) {
   if (showDetails) {
-    return wide ? '(max-width: 767px) 113vw, 56vw' : '(max-width: 767px) 50vw, 25vw'
+    return wide ? '(max-width: 767px) 94vw, 47vw' : '(max-width: 767px) 50vw, 25vw'
   }
   return wide
-    ? '(max-width: 767px) min(135vw, 735px), min(68vw, 755px)'
+    ? '(max-width: 767px) min(113vw, 612px), min(57vw, 630px)'
     : '(max-width: 767px) min(100vw, 544px), min(50vw, 560px)'
 }
 

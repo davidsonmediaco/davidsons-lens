@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import { pageMetadata } from '@/lib/seo'
+import { portraitCover } from '@/lib/categories'
 import GallerySubPage from '@/components/GallerySubPage'
 
 const heroImage = {
-  src: '/assets/portraits/water-portrait-bernardsville-nj.jpg',
-  alt: 'Cinematic waterside portrait photography in Bernardsville, NJ — Davidsons Lens',
-  position: 'center 21%',
+  ...portraitCover,
+  position: 'left 20%',
+  titleOnRight: true,
 }
 
 export const metadata: Metadata = pageMetadata({
@@ -19,7 +20,7 @@ export const metadata: Metadata = pageMetadata({
 const images = [
   { src: '/assets/portraits/outdoor-headshot-portrait-nj.jpg', width: 2048, height: 1214, alt: 'Outdoor mens headshot portrait in New Jersey — Davidsons Lens' },
   { src: '/assets/portraits/man-white-beard-flat-cap-motorcycle-field-portrait-nj.jpg', width: 2400, height: 1600, alt: 'Man with a long white beard, flat cap and plaid vest beside a blue motorcycle in an open field — portrait photography in New Jersey — Davidsons Lens' },
-  { src: '/assets/portraits/denim-headshot-portrait-nj.jpg', width: 1600, height: 2400, alt: 'Denim headshot portrait session in New Jersey — Davidsons Lens' },
+  { src: '/assets/portraits/woman-blue-floral-dress-railing-portrait-nj.jpg', width: 1744, height: 2400, alt: 'Woman in a blue and white floral dress resting her hands on a metal railing outdoors' },
   { src: '/assets/portraits/woman-eyes-close-up-portrait-nj.jpg', width: 1600, height: 2400, alt: "Extreme close-up of a woman's green eyes framed between her hands — portrait photography in New Jersey — Davidsons Lens" },
   { src: '/assets/portraits/water-portrait-bernardsville-nj.jpg', width: 2048, height: 1137, alt: 'Cinematic waterside portrait in Bernardsville, NJ — Davidsons Lens' },
   { src: '/assets/portraits/man-dark-suit-white-backdrop-portrait-nj.jpg', width: 1600, height: 2400, alt: 'Man with long curly hair in a dark suit, seated at a small wooden table against a white backdrop — portrait photography in New Jersey — Davidsons Lens' },

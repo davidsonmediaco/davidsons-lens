@@ -24,7 +24,7 @@ interface GallerySubPageProps {
   subheading: string
   /** Cover photo. `position` is the CSS object-position focal point (default center); the
    *  cover is a wide band, so a tall photo needs the vertical value set to keep its subject. */
-  heroImage?: { src: string; alt: string; position?: string }
+  heroImage?: { src: string; alt: string; position?: string; titleOnRight?: boolean }
   description: string
   aboutBlurb: string
   images: GalleryImage[]
@@ -78,8 +78,15 @@ export default function GallerySubPage({
             sizes="100vw"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/5" />
-        <div className="relative w-full max-w-7xl mx-auto px-5 md:px-6 py-7 md:py-10">
+        <div className={`absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/5 ${heroImage?.titleOnRight
+          ? 'sm:bg-linear-to-l sm:from-black/75 sm:via-black/55 sm:via-[47%] sm:to-[76%]'
+          : ''
+        }`} />
+        {/* For a left-hand subject, keep the title below the face on phones and beside it on wide screens. */}
+        <div className={`relative px-5 md:px-6 py-7 md:py-10 ${heroImage?.titleOnRight
+          ? 'w-full max-sm:pt-36 sm:w-1/2 sm:ml-auto'
+          : 'w-full max-w-7xl mx-auto'
+        }`}>
           <nav
             aria-label="Breadcrumb"
             className="mb-4 md:mb-6 text-[11px] md:text-xs tracking-[0.2em] uppercase"
@@ -108,7 +115,10 @@ export default function GallerySubPage({
             </ol>
           </nav>
           <PageTitle
-            className="text-4xl sm:text-5xl lg:text-6xl tracking-wide text-balance"
+            className={`text-4xl tracking-wide text-balance ${heroImage?.titleOnRight
+              ? 'sm:text-[min(4.8vw,3.75rem)]'
+              : 'sm:text-5xl lg:text-6xl'
+            }`}
             title={heading}
             subtitle={subheading}
           />

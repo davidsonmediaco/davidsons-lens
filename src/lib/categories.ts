@@ -14,16 +14,22 @@ export interface PhotoCategory {
   homePosition?: string
 }
 
+export const portraitCover = {
+  src: '/assets/portraits/man-white-beard-flat-cap-motorcycle-field-portrait-nj.jpg',
+  alt: 'A man with a white beard and flat cap on a blue motorcycle in a New Jersey field',
+}
+
 export const categories: PhotoCategory[] = [
   {
     href: '/photo/portraits',
     label: 'Portraits',
     audience: 'For individuals.',
     description: 'Headshots and personal portraits.',
-    image: '/assets/portraits/water-portrait-bernardsville-nj.jpg',
-    alt: 'Cinematic waterside portrait — Davidsons Lens, Bernardsville NJ',
+    image: portraitCover.src,
+    alt: portraitCover.alt,
     wide: true,
-    position: '49% 35%',
+    position: '20% center',
+    homePosition: 'left center',
   },
   {
     href: '/photo/business',
