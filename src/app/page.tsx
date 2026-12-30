@@ -26,21 +26,21 @@ const offerings: {
     href: '/photo',
     title: 'Photography',
     action: 'View galleries',
-    text: 'Photos of your products, your space and the people behind your business. Portraits and family sessions, personality-led dog portraits, and live and studio photos for musicians.',
+    text: 'I take portraits of people and dogs, photograph small businesses, and cover live shows.',
   },
   {
     id: 'offer-video',
     href: '/video',
     title: 'Videography',
     action: 'Watch video',
-    text: 'Short-form social video, branding and UGC content for businesses, and music videos for artists.',
+    text: 'I shoot music videos, business promos, and short clips for social media.',
   },
   {
     id: 'offer-social',
     href: '/creative-services',
     title: 'Social Media Management',
     action: 'View services',
-    text: 'Consistent posting, content creation and strategy, built around what your business needs. Or book a one-hour consulting session and run it yourself.',
+    text: 'I plan, create, and publish posts. I also offer one-hour consultations.',
   },
 ]
 
@@ -61,13 +61,10 @@ export default function HomePage() {
               className="text-[clamp(1.375rem,8cqw,2.25rem)] leading-tight text-balance text-white"
               style={{ fontFamily: 'var(--font-display)' }}
             >
-              Photo, video and social media for northern New Jersey
+              What I do
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-pretty text-[#F5F5F5]">
-              Davidsons Lens is a photography and video business in Bernardsville, NJ. I help small
-              businesses and brands look as good online as they are in person, and I photograph
-              people, families and their dogs. I work across Somerset County, Morris County and the
-              rest of <span className="inline-block">northern New Jersey.</span>
+              I’m James Davidson. I work across <span className="inline-block">northern New Jersey.</span>
             </p>
           </div>
           <div className="mt-8 @2xl:mt-10 grid grid-cols-1 @2xl:grid-cols-3 gap-3 @2xl:gap-x-4">
