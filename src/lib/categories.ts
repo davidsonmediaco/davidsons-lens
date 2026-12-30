@@ -19,6 +19,11 @@ export const portraitCover = {
   alt: 'A man with a white beard and flat cap on a blue motorcycle in a New Jersey field',
 }
 
+export const dogCover = {
+  src: '/assets/dogs/dramatic-labrador-portrait-nj.jpg',
+  alt: 'A yellow Labrador wearing a black head collar, looking up at the camera',
+}
+
 export const categories: PhotoCategory[] = [
   {
     href: '/photo/portraits',
@@ -55,9 +60,11 @@ export const categories: PhotoCategory[] = [
     label: 'Dogs',
     audience: 'For dog owners.',
     description: 'Personality-led portraits.',
-    image: '/assets/dogs/curly-coated-doodle-patio-portrait-nj.jpg',
-    alt: 'Smiling red doodle outdoors in New Jersey',
-    position: 'center 40%',
+    image: dogCover.src,
+    alt: dogCover.alt,
+    wide: true,
+    position: '86% center',
+    homePosition: 'right center',
   },
 ]
 

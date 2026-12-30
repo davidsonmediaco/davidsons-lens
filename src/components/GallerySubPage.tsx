@@ -24,7 +24,7 @@ interface GallerySubPageProps {
   subheading: string
   /** Cover photo. `position` is the CSS object-position focal point (default center); the
    *  cover is a wide band, so a tall photo needs the vertical value set to keep its subject. */
-  heroImage?: { src: string; alt: string; position?: string; titleOnRight?: boolean }
+  heroImage?: { src: string; alt: string; position?: string; titleSide?: 'left' | 'right' }
   description: string
   aboutBlurb: string
   images: GalleryImage[]
@@ -45,6 +45,11 @@ export default function GallerySubPage({
   details,
 }: GallerySubPageProps) {
   const otherGalleries = categories.filter(c => c.href !== path)
+  const titleSide = heroImage?.titleSide
+  const shade = {
+    left: 'sm:bg-linear-to-r sm:from-black/75 sm:via-black/50 sm:via-[34%] sm:to-[64%]',
+    right: 'sm:bg-linear-to-l sm:from-black/75 sm:via-black/55 sm:via-[47%] sm:to-[76%]',
+  }
 
   // Breadcrumb trail for search engines; it mirrors the visible trail on the hero.
   const breadcrumbJsonLd = {
@@ -78,12 +83,9 @@ export default function GallerySubPage({
             sizes="100vw"
           />
         )}
-        <div className={`absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/5 ${heroImage?.titleOnRight
-          ? 'sm:bg-linear-to-l sm:from-black/75 sm:via-black/55 sm:via-[47%] sm:to-[76%]'
-          : ''
-        }`} />
-        {/* For a left-hand subject, keep the title below the face on phones and beside it on wide screens. */}
-        <div className={`relative px-5 md:px-6 py-7 md:py-10 ${heroImage?.titleOnRight
+        <div className={`absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/5 ${titleSide ? shade[titleSide] : ''}`} />
+        {/* Keep titles below faces on phones and beside them on wide screens. */}
+        <div className={`relative px-5 md:px-6 py-7 md:py-10 ${titleSide === 'left' ? 'max-sm:pt-44' : ''} ${titleSide === 'right'
           ? 'w-full max-sm:pt-36 sm:w-1/2 sm:ml-auto'
           : 'w-full max-w-7xl mx-auto'
         }`}>
@@ -115,7 +117,7 @@ export default function GallerySubPage({
             </ol>
           </nav>
           <PageTitle
-            className={`text-4xl tracking-wide text-balance ${heroImage?.titleOnRight
+            className={`text-4xl tracking-wide text-balance ${titleSide
               ? 'sm:text-[min(4.8vw,3.75rem)]'
               : 'sm:text-5xl lg:text-6xl'
             }`}

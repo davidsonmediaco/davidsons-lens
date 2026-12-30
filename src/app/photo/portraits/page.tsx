@@ -6,7 +6,7 @@ import GallerySubPage from '@/components/GallerySubPage'
 const heroImage = {
   ...portraitCover,
   position: 'left 20%',
-  titleOnRight: true,
+  titleSide: 'right' as const,
 }
 
 export const metadata: Metadata = pageMetadata({

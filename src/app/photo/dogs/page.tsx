@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import { pageMetadata } from '@/lib/seo'
+import { dogCover } from '@/lib/categories'
 import GallerySubPage from '@/components/GallerySubPage'
 
 const heroImage = {
-  src: '/assets/dogs/dramatic-labrador-portrait-nj.jpg',
-  alt: 'Dramatic close-up Labrador portrait — dog photography in New Jersey — Davidsons Lens',
+  ...dogCover,
   position: 'center 24%',
+  titleSide: 'left' as const,
 }
 
 export const metadata: Metadata = pageMetadata({
